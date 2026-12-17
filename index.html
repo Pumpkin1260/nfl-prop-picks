@@ -188,7 +188,7 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 #hub-playoffs .pc{position:relative;border-radius:12px;padding:12px 14px 12px 64px;color:#fff;min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #hub-playoffs .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));pointer-events:none}
 #hub-playoffs .pc>*{position:relative;z-index:1}
-#hub-playoffs .pc>.wm{position:absolute;right:12px;bottom:-12px;z-index:0;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:92px;line-height:1;opacity:.28;letter-spacing:-.02em;pointer-events:none}
+#hub-playoffs .pc>.wm{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:0;width:74px;height:82px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));pointer-events:none}
 #hub-playoffs .pc .sd{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",Impact,sans-serif;font-size:30px;font-weight:700;background:rgba(0,0,0,.28);border-right:4px solid var(--c2)}
 #hub-playoffs .pc b{font-size:19px;line-height:1.15}
 #hub-playoffs .nr{display:flex;align-items:center;gap:8px;min-width:0}
@@ -207,7 +207,8 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 @media (max-width:640px){#hub-playoffs .pc{padding:8px 8px 8px 38px;min-height:70px;border-radius:10px}
 #hub-playoffs .pc .sd{width:30px;font-size:21px;border-right-width:3px}
 #hub-playoffs .pc b{font-size:15px}
-#hub-playoffs .pc>.wm{font-size:54px;bottom:-8px}
+#hub-playoffs .pc>.wm{width:24px;height:27px;left:3px;right:auto;top:auto;bottom:8px;transform:none;z-index:2}
+#hub-playoffs .pc .sd{align-items:flex-start;padding-top:12px}
 #hub-playoffs .ab{width:26px;height:26px;font-size:9.5px}
 #hub-playoffs .nr{gap:6px}
 #hub-playoffs .pc .rc{font-size:12px}
@@ -8708,10 +8709,20 @@ const PO={
 };
 const TCP={ARI:['#97233f','#ffb612'],ATL:['#a71930','#000000'],BAL:['#241773','#9e7c0c'],BUF:['#00338d','#c60c30'],CAR:['#0073b0','#101820'],CHI:['#0b162a','#c83803'],CIN:['#c4410f','#000000'],CLE:['#311d00','#ff3c00'],DAL:['#003594','#869397'],DEN:['#c4410f','#002244'],DET:['#0076b6','#b0b7bc'],GB:['#203731','#ffb612'],HOU:['#03202f','#a71930'],IND:['#002c5f','#a2aaad'],JAC:['#006778','#d7a22a'],KC:['#e31837','#ffb81c'],LV:['#000000','#a5acaf'],LAC:['#0072b1','#ffc20e'],LA:['#003594','#ffa300'],MIA:['#00757c','#fc4c02'],MIN:['#4f2683','#ffc62f'],NE:['#002244','#c60c30'],NO:['#101820','#d3bc8d'],NYG:['#0b2265','#a71930'],NYJ:['#125740','#ffffff'],PHI:['#004c54','#a5acaf'],PIT:['#101820','#ffb612'],SF:['#aa0000','#b3995d'],SEA:['#002244','#69be28'],TB:['#d50a0a','#34302b'],TEN:['#0c2340','#4b92db'],WAS:['#5a1414','#ffb612']};
 const lum=h=>{const n=parseInt(h.slice(1),16);return (.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
+const SYM=[
+ c=>`<ellipse cx="50" cy="56" rx="26" ry="15" fill="${c}"/><path d="M38 56h24M44 51v10M50 51v10M56 51v10" stroke="#fff" stroke-width="2.4"/>`,
+ c=>`<path d="M30 30v26h40V30M50 56v28" fill="none" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,
+ c=>`<path d="M26 42l24 14 24-14M26 58l24 14 24-14" fill="none" stroke="${c}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`,
+ c=>`<path d="M50 26l7.6 15.4 17 2.5-12.3 12 2.9 16.9L50 64.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z" fill="${c}"/>`,
+ c=>`<rect x="24" y="36" width="52" height="9" rx="2" fill="${c}"/><rect x="24" y="51" width="52" height="9" rx="2" fill="${c}"/><rect x="24" y="66" width="52" height="9" rx="2" fill="${c}"/>`,
+ c=>`<circle cx="50" cy="56" r="21" fill="none" stroke="${c}" stroke-width="7"/><circle cx="50" cy="56" r="7" fill="${c}"/>`
+];
+const ORD=Object.keys(TCP).sort();
+const emb=(t,a,b)=>{let i=ORD.indexOf(t)%SYM.length;if(t==='DAL'&&i===3)i=4;const fill=lum(b)>.85?'#d9d9d9':b;return `<svg viewBox="0 0 100 110" width="100%" height="100%"><path d="M50 4L94 18V54C94 82 72 98 50 106C28 98 6 82 6 54V18Z" fill="${a}" stroke="${fill}" stroke-width="6"/><path d="M50 13L86 24V54C86 76 69 89 50 96C31 89 14 76 14 54V24Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>${SYM[i](fill)}</svg>`};
 const rec=t=>{const r=ST[t];return r[2]?`${r[0]}–${r[1]}–${r[2]}`:`${r[0]}–${r[1]}`};
 const divOf=t=>{for(const c in DIV)for(const [d,ts] of DIV[c])if(ts.includes(t))return `${c} ${d}`;return ''};
 const nxt=t=>{const g=W.find(g=>g[3]===t||g[4]===t);if(!g)return'';return `${g[1]}: `+(g[3]===t?'@ '+NAME[g[4]]:'vs '+NAME[g[3]])};
-const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><span class="wm" aria-hidden="true" style="color:${b}">${t}</span><span class="nr"><i class="ab" style="background:${b};color:${lum(b)>.45?'#000':'#fff'}">${t}</i><b>${NAME[t]}</b></span><span class="rc">${rec(t)}<small> · ${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
+const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><span class="wm" aria-hidden="true">${emb(t,a,b)}</span><span class="nr"><i class="ab" style="background:${b};color:${lum(b)>.45?'#000':'#fff'}">${t}</i><b>${NAME[t]}</b></span><span class="rc">${rec(t)}<small> · ${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
 const G=[['Division leaders',p=>p.seeds.slice(0,4),(i)=>i+1,(i)=>i===0?'First-round bye':'Division leader',''],['Wild cards',p=>p.seeds.slice(4),(i)=>i+5,()=>'Wild card',''],['In the hunt',p=>p.hunt,(i)=>i+8,()=>'Outside looking in','hunt'],['Eliminated',p=>p.out,()=>'✕',()=>'Eliminated','out']];
 const po=document.getElementById('hub-playoffs-po');po.className='in cols';
 po.innerHTML='<div class="ch">AFC</div><div class="ch">NFC</div>'+G.map(([h,f,sd,tg,cls])=>{const A=f(PO.AFC),N=f(PO.NFC),n=Math.max(A.length,N.length);let r=`<h3>${h}</h3>`;for(let i=0;i<n;i++)r+=(A[i]?card(A[i],sd(i),tg(i),cls,'AFC'):'<div class="em"></div>')+(N[i]?card(N[i],sd(i),tg(i),cls,'NFC'):'<div class="em"></div>');return r}).join('');
