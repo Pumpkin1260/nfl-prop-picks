@@ -190,6 +190,8 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 #hub-playoffs .pc>*{position:relative;z-index:1}
 #hub-playoffs .pc .sd{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",Impact,sans-serif;font-size:30px;font-weight:700;background:rgba(0,0,0,.28);border-right:4px solid var(--c2)}
 #hub-playoffs .pc b{font-size:19px;line-height:1.15}
+#hub-playoffs .nr{display:flex;align-items:center;gap:8px;min-width:0}
+#hub-playoffs .ab{flex:none;font-style:normal;font-weight:800;font-size:12px;letter-spacing:.02em;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
 #hub-playoffs .pc .rc{font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;opacity:.95}
 #hub-playoffs .pc small{font-size:13px;opacity:.9}
 #hub-playoffs .pc .tg{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:2px}
@@ -197,7 +199,21 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 #hub-playoffs .pc a{color:#fff;font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:2px;align-self:flex-start;padding:2px 0}
 #hub-playoffs .pc.out{filter:grayscale(.85);opacity:.7}
 #hub-playoffs .pc.hunt{opacity:.95}
-#hub-playoffs .conf+.conf{margin-top:34px}
+#hub-playoffs .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px clamp(8px,2vw,24px);align-items:stretch}
+#hub-playoffs .cols .ch{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(28px,4vw,40px);font-weight:700;text-align:center;padding:8px 0;border-bottom:4px solid var(--hit);position:sticky;top:0;z-index:3;background:var(--card)}
+#hub-playoffs .cols h3{grid-column:1/-1;margin:18px 0 0;text-align:center}
+#hub-playoffs .cols .em{min-height:0}
+@media (max-width:640px){#hub-playoffs .pc{padding:8px 8px 8px 38px;min-height:70px;border-radius:10px}
+#hub-playoffs .pc .sd{width:30px;font-size:21px;border-right-width:3px}
+#hub-playoffs .pc b{font-size:15px}
+#hub-playoffs .ab{width:26px;height:26px;font-size:9.5px}
+#hub-playoffs .nr{gap:6px}
+#hub-playoffs .pc .rc{font-size:12px}
+#hub-playoffs .pc .rc small{display:none}
+#hub-playoffs .pc .tg{font-size:10px;padding:1px 6px}
+#hub-playoffs .pc small{font-size:11px}
+#hub-playoffs .pc a{font-size:12px}
+#hub-playoffs .cols h3{font-size:16px}}
 #hub-playoffs .note{font-size:14px;color:var(--mut);margin-top:18px;max-width:80ch}
 #hub-afc .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 #hub-afc .in{max-width:1240px;margin:0 auto}
@@ -5293,7 +5309,7 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 <main id="hub-playoffs" class="pg" data-team="hub" hidden><section class="band hero"><div class="in">
 <h1>Playoff picture</h1>
 <p>Where all 32 teams stand after Week 14 (Week 15 is this weekend). Seeds 1–4 go to the division leaders and 5–7 are wild cards. Only the No. 1 seed in each conference gets a first-round bye. This will turn into a full "Road to the Super Bowl" bracket once the field is set in early January.</p>
-<div class="jump"><a href="#hub-playoffs" data-go="po-afc">AFC</a><a href="#hub-playoffs" data-go="po-nfc">NFC</a><a class="o" href="#hub-week">This week's games</a></div>
+<div class="jump"><a class="o" href="#hub-week">This week's games</a></div>
 </div></section>
 <section class="band alt"><div class="in" id="hub-playoffs-po"></div></section>
 
@@ -8689,16 +8705,14 @@ const PO={
  NFC:{seeds:["SF","CHI","NYG","CAR","DET","MIN","SEA"],hunt:["LA","GB","WAS","TB","DAL","PHI"],out:["ARI","ATL","NO"],cl:{SF:"Clinched NFC West"}}
 };
 const TCP={ARI:['#97233f','#ffb612'],ATL:['#a71930','#000000'],BAL:['#241773','#9e7c0c'],BUF:['#00338d','#c60c30'],CAR:['#0073b0','#101820'],CHI:['#0b162a','#c83803'],CIN:['#c4410f','#000000'],CLE:['#311d00','#ff3c00'],DAL:['#003594','#869397'],DEN:['#c4410f','#002244'],DET:['#0076b6','#b0b7bc'],GB:['#203731','#ffb612'],HOU:['#03202f','#a71930'],IND:['#002c5f','#a2aaad'],JAC:['#006778','#d7a22a'],KC:['#e31837','#ffb81c'],LV:['#000000','#a5acaf'],LAC:['#0072b1','#ffc20e'],LA:['#003594','#ffa300'],MIA:['#00757c','#fc4c02'],MIN:['#4f2683','#ffc62f'],NE:['#002244','#c60c30'],NO:['#101820','#d3bc8d'],NYG:['#0b2265','#a71930'],NYJ:['#125740','#ffffff'],PHI:['#004c54','#a5acaf'],PIT:['#101820','#ffb612'],SF:['#aa0000','#b3995d'],SEA:['#002244','#69be28'],TB:['#d50a0a','#34302b'],TEN:['#0c2340','#4b92db'],WAS:['#5a1414','#ffb612']};
+const lum=h=>{const n=parseInt(h.slice(1),16);return (.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
 const rec=t=>{const r=ST[t];return r[2]?`${r[0]}–${r[1]}–${r[2]}`:`${r[0]}–${r[1]}`};
 const divOf=t=>{for(const c in DIV)for(const [d,ts] of DIV[c])if(ts.includes(t))return `${c} ${d}`;return ''};
 const nxt=t=>{const g=W.find(g=>g[3]===t||g[4]===t);if(!g)return'';return `${g[1]}: `+(g[3]===t?'@ '+NAME[g[4]]:'vs '+NAME[g[3]])};
-const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><b>${NAME[t]}</b><span class="rc">${rec(t)} · <small>${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
-document.getElementById('hub-playoffs-po').innerHTML=['AFC','NFC'].map(c=>{const p=PO[c];return `<div class="conf" id="po-${c.toLowerCase()}"><h2>${c}</h2>
-<h3>In right now: division leaders</h3><div class="grid">${p.seeds.slice(0,4).map((t,i)=>card(t,i+1,i===0?'First-round bye':'Division leader','',c)).join('')}</div>
-<h3>In right now: wild cards</h3><div class="grid">${p.seeds.slice(4).map((t,i)=>card(t,i+5,'Wild card','',c)).join('')}</div>
-<h3>In the hunt</h3><div class="grid">${p.hunt.map((t,i)=>card(t,i+8,'Outside looking in','hunt',c)).join('')}</div>
-<h3>Eliminated</h3><div class="grid">${p.out.map(t=>card(t,'✕','Eliminated','out',c)).join('')}</div></div>`}).join('');
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth'})}));
+const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><span class="nr"><i class="ab" style="background:${b};color:${lum(b)>.45?'#000':'#fff'}">${t}</i><b>${NAME[t]}</b></span><span class="rc">${rec(t)}<small> · ${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
+const G=[['Division leaders',p=>p.seeds.slice(0,4),(i)=>i+1,(i)=>i===0?'First-round bye':'Division leader',''],['Wild cards',p=>p.seeds.slice(4),(i)=>i+5,()=>'Wild card',''],['In the hunt',p=>p.hunt,(i)=>i+8,()=>'Outside looking in','hunt'],['Eliminated',p=>p.out,()=>'✕',()=>'Eliminated','out']];
+const po=document.getElementById('hub-playoffs-po');po.className='in cols';
+po.innerHTML='<div class="ch">AFC</div><div class="ch">NFC</div>'+G.map(([h,f,sd,tg,cls])=>{const A=f(PO.AFC),N=f(PO.NFC),n=Math.max(A.length,N.length);let r=`<h3>${h}</h3>`;for(let i=0;i<n;i++)r+=(A[i]?card(A[i],sd(i),tg(i),cls,'AFC'):'<div class="em"></div>')+(N[i]?card(N[i],sd(i),tg(i),cls,'NFC'):'<div class="em"></div>');return r}).join('');
 }
 
 
