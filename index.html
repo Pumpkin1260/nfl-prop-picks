@@ -188,7 +188,7 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 #hub-playoffs .pc{position:relative;border-radius:12px;padding:12px 14px 12px 64px;color:#fff;min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #hub-playoffs .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));pointer-events:none}
 #hub-playoffs .pc>*{position:relative;z-index:1}
-#hub-playoffs .pc>.wm{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:0;width:74px;height:82px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));pointer-events:none}
+#hub-playoffs .pc>.wm{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2;width:74px;height:82px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45));pointer-events:none}
 #hub-playoffs .pc .sd{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",Impact,sans-serif;font-size:30px;font-weight:700;background:rgba(0,0,0,.28);border-right:4px solid var(--c2)}
 #hub-playoffs .pc b{font-size:19px;line-height:1.15}
 #hub-playoffs .nr{display:flex;align-items:center;gap:8px;min-width:0}
@@ -8718,7 +8718,7 @@ const SYM=[
  c=>`<circle cx="50" cy="56" r="21" fill="none" stroke="${c}" stroke-width="7"/><circle cx="50" cy="56" r="7" fill="${c}"/>`
 ];
 const ORD=Object.keys(TCP).sort();
-const emb=(t,a,b)=>{let i=ORD.indexOf(t)%SYM.length;if(t==='DAL'&&i===3)i=4;const fill=lum(b)>.85?'#d9d9d9':b;return `<svg viewBox="0 0 100 110" width="100%" height="100%"><path d="M50 4L94 18V54C94 82 72 98 50 106C28 98 6 82 6 54V18Z" fill="${a}" stroke="${fill}" stroke-width="6"/><path d="M50 13L86 24V54C86 76 69 89 50 96C31 89 14 76 14 54V24Z" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>${SYM[i](fill)}</svg>`};
+const emb=(t,a,b)=>{let i=ORD.indexOf(t)%SYM.length;if(t==='DAL'&&i===3)i=4;const edge=lum(b)>.8?a:b;return `<svg viewBox="0 0 100 110" width="100%" height="100%"><path d="M50 4L94 18V54C94 82 72 98 50 106C28 98 6 82 6 54V18Z" fill="#fff" stroke="${edge}" stroke-width="7"/><path d="M50 14L85 25V54C85 75 68 88 50 95C32 88 15 75 15 54V25Z" fill="none" stroke="${a}" stroke-opacity=".25" stroke-width="1.5"/>${SYM[i](a)}</svg>`};
 const rec=t=>{const r=ST[t];return r[2]?`${r[0]}–${r[1]}–${r[2]}`:`${r[0]}–${r[1]}`};
 const divOf=t=>{for(const c in DIV)for(const [d,ts] of DIV[c])if(ts.includes(t))return `${c} ${d}`;return ''};
 const nxt=t=>{const g=W.find(g=>g[3]===t||g[4]===t);if(!g)return'';return `${g[1]}: `+(g[3]===t?'@ '+NAME[g[4]]:'vs '+NAME[g[3]])};
