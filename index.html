@@ -188,6 +188,7 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 #hub-playoffs .pc{position:relative;border-radius:12px;padding:12px 14px 12px 64px;color:#fff;min-height:84px;display:flex;flex-direction:column;justify-content:center;gap:2px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 #hub-playoffs .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35));pointer-events:none}
 #hub-playoffs .pc>*{position:relative;z-index:1}
+#hub-playoffs .pc>.wm{position:absolute;right:12px;bottom:-12px;z-index:0;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:92px;line-height:1;opacity:.28;letter-spacing:-.02em;pointer-events:none}
 #hub-playoffs .pc .sd{position:absolute;left:0;top:0;bottom:0;width:52px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",Impact,sans-serif;font-size:30px;font-weight:700;background:rgba(0,0,0,.28);border-right:4px solid var(--c2)}
 #hub-playoffs .pc b{font-size:19px;line-height:1.15}
 #hub-playoffs .nr{display:flex;align-items:center;gap:8px;min-width:0}
@@ -206,6 +207,7 @@ nav a:focus-visible,.pn a:focus-visible{outline:3px solid var(--red);outline-off
 @media (max-width:640px){#hub-playoffs .pc{padding:8px 8px 8px 38px;min-height:70px;border-radius:10px}
 #hub-playoffs .pc .sd{width:30px;font-size:21px;border-right-width:3px}
 #hub-playoffs .pc b{font-size:15px}
+#hub-playoffs .pc>.wm{font-size:54px;bottom:-8px}
 #hub-playoffs .ab{width:26px;height:26px;font-size:9.5px}
 #hub-playoffs .nr{gap:6px}
 #hub-playoffs .pc .rc{font-size:12px}
@@ -8709,7 +8711,7 @@ const lum=h=>{const n=parseInt(h.slice(1),16);return (.299*(n>>16)+.587*(n>>8&25
 const rec=t=>{const r=ST[t];return r[2]?`${r[0]}–${r[1]}–${r[2]}`:`${r[0]}–${r[1]}`};
 const divOf=t=>{for(const c in DIV)for(const [d,ts] of DIV[c])if(ts.includes(t))return `${c} ${d}`;return ''};
 const nxt=t=>{const g=W.find(g=>g[3]===t||g[4]===t);if(!g)return'';return `${g[1]}: `+(g[3]===t?'@ '+NAME[g[4]]:'vs '+NAME[g[3]])};
-const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><span class="nr"><i class="ab" style="background:${b};color:${lum(b)>.45?'#000':'#fff'}">${t}</i><b>${NAME[t]}</b></span><span class="rc">${rec(t)}<small> · ${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
+const card=(t,sd,tag,cls,c)=>{const [a,b]=TCP[t];const cl=PO[c].cl[t];return `<div class="pc ${cls}" style="background:${a};--c2:${b}"><span class="sd">${sd}</span><span class="wm" aria-hidden="true" style="color:${b}">${t}</span><span class="nr"><i class="ab" style="background:${b};color:${lum(b)>.45?'#000':'#fff'}">${t}</i><b>${NAME[t]}</b></span><span class="rc">${rec(t)}<small> · ${divOf(t)}</small></span>${cl?`<span class="tg cl">${cl}</span>`:tag?`<span class="tg">${tag}</span>`:''}<small>${nxt(t)}</small>${DONE[t]?`<a href="#${DONE[t]}-preview">Open research</a>`:''}</div>`};
 const G=[['Division leaders',p=>p.seeds.slice(0,4),(i)=>i+1,(i)=>i===0?'First-round bye':'Division leader',''],['Wild cards',p=>p.seeds.slice(4),(i)=>i+5,()=>'Wild card',''],['In the hunt',p=>p.hunt,(i)=>i+8,()=>'Outside looking in','hunt'],['Eliminated',p=>p.out,()=>'✕',()=>'Eliminated','out']];
 const po=document.getElementById('hub-playoffs-po');po.className='in cols';
 po.innerHTML='<div class="ch">AFC</div><div class="ch">NFC</div>'+G.map(([h,f,sd,tg,cls])=>{const A=f(PO.AFC),N=f(PO.NFC),n=Math.max(A.length,N.length);let r=`<h3>${h}</h3>`;for(let i=0;i<n;i++)r+=(A[i]?card(A[i],sd(i),tg(i),cls,'AFC'):'<div class="em"></div>')+(N[i]?card(N[i],sd(i),tg(i),cls,'NFC'):'<div class="em"></div>');return r}).join('');
