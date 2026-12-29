@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
+   "locked": "2026-12-29T22:14:56.493Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -145,14 +145,43 @@
   {
    "id": "2026-12-29-s1",
    "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-29",
+   "locked": "2026-12-29T22:14:56.493Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2817,
+   "q": 0.804,
+   "legs": [
+    {
+     "id": "5107173",
+     "p": "Danny Wolf",
+     "t": "BKN",
+     "o": "POR",
+     "s": "PTS",
+     "n": 5,
+     "od": -355,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.804,
+     "em": 24.3,
+     "g": "401910217",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-s2",
+   "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
+   "locked": "2026-12-29T22:14:56.493Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.3125,
-   "q": 0.772,
+   "q": 0.771,
    "legs": [
     {
      "id": "4395725",
@@ -164,7 +193,7 @@
      "od": -320,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.772,
+     "q": 0.771,
      "em": 32.5,
      "g": "401910216",
      "st": "pending"
@@ -172,11 +201,11 @@
    ]
   },
   {
-   "id": "2026-12-29-s2",
+   "id": "2026-12-29-s3",
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
+   "locked": "2026-12-29T22:14:56.493Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -201,11 +230,11 @@
    ]
   },
   {
-   "id": "2026-12-29-s3",
+   "id": "2026-12-29-s4",
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
+   "locked": "2026-12-29T22:14:56.493Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -230,11 +259,11 @@
    ]
   },
   {
-   "id": "2026-12-29-s4",
+   "id": "2026-12-29-s5",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
+   "locked": "2026-12-29T22:14:56.493Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -257,36 +286,7 @@
      "st": "pending"
     }
    ]
-  },
-  {
-   "id": "2026-12-29-s5",
-   "kind": "straight",
-   "app": "FanDuel",
-   "date": "2026-12-29",
-   "locked": "2026-12-29T22:04:47.504Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.2222,
-   "q": 0.812,
-   "legs": [
-    {
-     "id": "4277847",
-     "p": "Wendell Carter Jr.",
-     "t": "ORL",
-     "o": "CHA",
-     "s": "PTS",
-     "n": 7,
-     "od": -450,
-     "app": "FanDuel",
-     "back": 4,
-     "q": 0.812,
-     "em": 31.3,
-     "g": "401910212",
-     "st": "pending"
-    }
-   ]
   }
  ],
- "updated": "2026-12-29T22:04:48.011Z"
+ "updated": "2026-12-29T22:14:57.029Z"
 }
