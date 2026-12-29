@@ -36,11 +36,13 @@ const inj=(D,p)=>D.inj[p.n];
 function daysOff(D,p){const q=new Date(D.date+'T12:00:00'),[mo,da]=p.g[0][0].split('/').map(Number),l=new Date(q.getFullYear(),mo-1,da,12);if(l>q)l.setFullYear(l.getFullYear()-1);return Math.round((q-l)/864e5)}
 function ready(D,p){const x=inj(D,p),l=p.g.slice(0,10),m=avg(l.map(r=>r[2]));const q=new Date(D.date+'T12:00:00'),[mo,da]=p.g[0][0].split('/').map(Number);let last=new Date(q.getFullYear(),mo-1,da,12);if(last>q)last.setFullYear(last.getFullYear()-1);return(!x||x.s==='Probable')&&p.g.length>=15&&avg(p.g.slice(0,5).map(r=>r[2]))>=24&&mins(D,p).exp>=24&&p.g[0][2]>=.6*m&&(q-last)/864e5<=10}
 // ---- prices from all four apps. D.books={FanDuel:{at,p:{PTS:{name:{'20':odds}}}},BetMGM:...,Robinhood:{at,p: cents}}
-const BOOKS=['FanDuel','DraftKings','Robinhood','BetMGM'],LIFE={FanDuel:4,BetMGM:4,Market:4,Robinhood:1.5},RHFEE=2;
+const BOOKS=['FanDuel','DraftKings','Robinhood','BetMGM'],LIFE={FanDuel:4,BetMGM:4,Market:4,Others:4,Robinhood:1.5},RHFEE=2;
 const nameKey=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase().replace(/(jr|sr|ii|iii)$/,'');
 const fresh4=(D,a)=>{const b=(D.books||{})[a];return b&&Date.now()-new Date(b.at)<LIFE[a]*36e5?b.p:null};
 // decimal price of "n or more" at each app that offers it right now
 function prices(D,p,s,n){const o={},k=nameKey(p.n),d=((((D.lines||{})[p.id]||{})[s]||{}).m||[]).find(x=>x[0]===n);if(d)o.DraftKings=dec(d[1]);for(const a of['FanDuel','BetMGM','Robinhood']){const b=fresh4(D,a),v=b&&b[s]&&b[s][k]&&b[s][k][n];if(v)o[a]=a==='Robinhood'?100/(v+RHFEE):dec(v)}return o}
+// other New York sportsbooks: {BetRivers:decimal,...}
+function others(D,p,s,n){const b=fresh4(D,'Others'),v=((b&&b[s]||{})[nameKey(p.n)]||{})[n]||{},o={};for(const a in v)o[a]=dec(v[a]);return o}
 function rungs(D,p,s){const r=new Set((((D.lines||{})[p.id]||{})[s]||{m:[]}).m.map(x=>x[0])),k=nameKey(p.n);for(const a of['FanDuel','BetMGM','Robinhood']){const b=fresh4(D,a);if(b&&b[s]&&b[s][k])Object.keys(b[s][k]).forEach(n=>r.add(+n))}return[...r]}
 const hasPrices=D=>!!D.lines||['FanDuel','BetMGM','Robinhood'].some(a=>fresh4(D,a));
 // reasons that have to back a prop before a price can make it a pick
