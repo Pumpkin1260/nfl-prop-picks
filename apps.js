@@ -101,7 +101,7 @@ function nba(){if(typeof D==='undefined'||!D)return;const S0=document.getElement
   const box=document.createElement('div');box.className='box';const seen=new Set(),L=pool(D).sort((x,y)=>(rhc(y.p.n,y.s,y.n)>0)-(rhc(x.p.n,x.s,x.n)>0)||y.ev-x.ev).filter(x=>!seen.has(x.p.id)&&seen.add(x.p.id)).slice(0,8);
   box.innerHTML='<h2>Best app for straight bets</h2><p class="mu">Steady props from games that have not started. Ones with more than one price come first.</p>'+(L.length?'':'<p>No straight bets pass my checks right now.</p>');
   for(const x of L){const d=document.createElement('div');d.className='apb';d.innerHTML=`<h4>${h(nm(x))}</h4><small>${x.p.t} vs ${oppOf(D,x.p.t)}. Hit in ${x.h} of his last 10.</small>`;d.append(strip({key:D.date+nm(x),kind:'straight',P:nbaP(legP(x)),chance:x.q*100}));box.append(d)}
-  const sb=sumBox();S0.prepend(sb);(card||sb).after(box);sum()}
+  const sb=sumBox();const lastBox=[...S0.children].pop();if(lastBox)lastBox.after(sb);else S0.append(sb);sb.after(box);sum()}
 
 if(NBA){const el=document.getElementById('parlay');const go=()=>{try{nba()}catch(e){console.error(e)}};new MutationObserver(go).observe(el,{childList:true});go();
   fetch('robinhood.json').then(r=>r.json()).then(j=>{j.k={};for(const s in j.p){j.k[s]={};for(const n in j.p[s])j.k[s][nk(n)]=j.p[s][n]}RH=j;drawParlay()}).catch(()=>{});
