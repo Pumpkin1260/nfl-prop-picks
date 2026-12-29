@@ -2,25 +2,14 @@
 // (when the SGO_KEY secret exists) saves FanDuel and BetMGM prices. Usage: node nba/bot.mjs <data folder>
 import fs from 'node:fs';
 const here=new URL('.',import.meta.url),out=process.argv[2]||'data',now=()=>new Date();
-const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
+const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,grade,boxes,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',here))));
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(`${out}/${f}`))}catch{return d}},write=(f,o)=>fs.writeFileSync(`${out}/${f}`,JSON.stringify(o,null,1));
 const etd=k=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+k*864e5)).map(x=>[x.type,x.value]));return p.year+p.month+p.day};
 const iso=d=>`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`;
 const store=read('plays.json',{plays:[]}),before=JSON.stringify(store.plays);
 
-export function grade(play,box){ // box[gameId]={state,p:{athleteId:{min,PTS,REB,AST,3PM}}}
-  for(const l of play.legs){const b=box[l.g];if(!b||['won','lost','void'].includes(l.st))continue;const x=b.p[l.id],f={PTS:['PTS'],REB:['REB'],AST:['AST'],'3PM':['3PM'],PRA:['PTS','REB','AST'],PR:['PTS','REB'],PA:['PTS','AST']}[l.s];
-    if(x&&x.min>0){l.m=x.min;l.v=f.reduce((a,k)=>a+x[k],0)}
-    if(b.state==='post')l.st=l.v==null?'void':l.v>=l.n?'won':'lost';else if(b.state==='in')l.st='live';else if(b.state==='gone')l.st='void'}
-  const s=play.legs.map(l=>l.st),live=play.legs.filter(l=>l.st!=='void');
-  play.d=live.reduce((a,l)=>a*E.dec(l.od),1)||play.d;
-  play.status=s.includes('lost')?'lost':s.every(x=>x==='void')?'void':s.every(x=>x==='won'||x==='void')?'won':s.some(x=>x&&x!=='pending')?'live':'pending';
-  return play}
-
-async function boxes(ids){const o={};for(const id of ids){let j;try{j=await E.J(E.SITE+'summary?event='+id)}catch{continue}const st=j.header?.competitions?.[0]?.status?.type||{};const b=o[id]={state:/POSTPONED|CANCELED/.test(st.name||'')?'gone':st.state,p:{}};
-  for(const t of j.boxscore?.players||[]){const k=t.statistics?.[0];if(!k)continue;const at=n=>k.labels.indexOf(n);for(const a of k.athletes){if(!a.stats?.length)continue;const n=i=>parseInt(a.stats[at(i)])||0;b.p[a.athlete.id]={min:n('MIN'),PTS:n('PTS'),REB:n('REB'),AST:n('AST'),'3PM':n('3PT')}}}
-  if(b.state==='post'&&!Object.keys(b.p).length)delete o[id]}return o}
+export const grade=E.grade,boxes=E.boxes;
 
 async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);if(!games.length)return console.log('no games today');
   const first=Math.min(...games.map(g=>+new Date(g.d))),left=(first-Date.now())/36e5;
@@ -53,4 +42,6 @@ async function sportsbooks(){const key=process.env.SGO_KEY;if(!key)return consol
 const saveBooks=()=>{for(const d in bk.days)if(d<iso(etd(0)))delete bk.days[d];write('books.json',bk)};
 
 if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,robinhood,sportsbooks,saveBooks,savePlays,closing])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
-  if(JSON.stringify(store.plays)!==before){store.updated=now().toISOString();write('plays.json',store)}}
+  if(JSON.stringify(store.plays)!==before){store.updated=now().toISOString();write('plays.json',store)}
+  // tell the watch loop to stop once nothing is left to save or grade
+  try{const g=await E.board(etd(0)),h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(now())%24,open=store.plays.some(p=>p.legs.some(l=>['pending','live'].includes(l.st)));if(!open&&(h<9||!g.some(x=>x.st==='pre')))fs.writeFileSync('/tmp/nba-done','1')}catch{}}

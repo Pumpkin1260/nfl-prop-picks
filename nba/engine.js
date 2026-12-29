@@ -72,3 +72,16 @@ function straights(D){const s=new Set();return pool(D).sort((a,b)=>b.ev-a.ev||b.
 
 // players whose minutes should rise because teammates are newly out: the one spot where overs at opening prices held up
 function newsSpots(D){const now=new Date();return D.players.filter(p=>{const x=inj(D,p),G=D.games.find(g=>g.h===p.t||g.a===p.t);return(!x||x.s==='Probable')&&G&&new Date(G.d)>now&&mins(D,p).net>=20&&mins(D,p).exp>=20&&(D.lines||mean(D,p,'PTS')>avg(p.g.slice(0,10).map(STATS.PTS.f))+1)}).map(p=>{const M=mins(D,p),o=p.g.slice(0,10),L=['PTS','PRA','PA'].map(s=>{const e=((D.lines||{})[p.id]||{})[s];return e&&e.ou?{s,l:e.ou[0],od:e.ou[1],op:e.ou[3],c:best(D,p,s,Math.ceil(e.ou[0]))}:null}).filter(Boolean).sort((a,b)=>b.c-imp(b.od)-a.c+imp(a.od));return{p,M,x:L[0]||null,pts:avg(o.map(STATS.PTS.f)),mu:mean(D,p,'PTS')}}).sort((a,b)=>(b.x?b.x.c-imp(b.x.od):-1)-(a.x?a.x.c-imp(a.x.od):-1)||b.M.exp-a.M.exp)}
+
+// ---- grading, shared by the page and nba/bot.mjs
+function grade(play,box){ // box[gameId]={state,p:{athleteId:{min,PTS,REB,AST,3PM}}}
+  for(const l of play.legs){const b=box[l.g];if(!b||['won','lost','void'].includes(l.st))continue;const x=b.p[l.id],f={PTS:['PTS'],REB:['REB'],AST:['AST'],'3PM':['3PM'],PRA:['PTS','REB','AST'],PR:['PTS','REB'],PA:['PTS','AST']}[l.s];
+    if(x&&x.min>0){l.m=x.min;l.v=f.reduce((a,k)=>a+x[k],0)}
+    if(b.state==='post')l.st=l.v==null?'void':l.v>=l.n?'won':'lost';else if(b.state==='in')l.st='live';else if(b.state==='gone')l.st='void'}
+  const s=play.legs.map(l=>l.st),live=play.legs.filter(l=>l.st!=='void');
+  play.d=live.reduce((a,l)=>a*dec(l.od),1)||play.d;
+  play.status=s.includes('lost')?'lost':s.every(x=>x==='void')?'void':s.every(x=>x==='won'||x==='void')?'won':s.some(x=>x&&x!=='pending')?'live':'pending';
+  return play}
+async function boxes(ids){const o={};for(const id of ids){let j;try{j=await J(SITE+'summary?event='+id)}catch{continue}const st=j.header?.competitions?.[0]?.status?.type||{};const b=o[id]={state:/POSTPONED|CANCELED/.test(st.name||'')?'gone':st.state,p:{}};
+  for(const t of j.boxscore?.players||[]){const k=t.statistics?.[0];if(!k)continue;const at=n=>k.labels.indexOf(n);for(const a of k.athletes){if(!a.stats?.length)continue;const n=i=>parseInt(a.stats[at(i)])||0;b.p[a.athlete.id]={min:n('MIN'),PTS:n('PTS'),REB:n('REB'),AST:n('AST'),'3PM':n('3PT')}}}
+  if(b.state==='post'&&!Object.keys(b.p).length)delete o[id]}return o}
