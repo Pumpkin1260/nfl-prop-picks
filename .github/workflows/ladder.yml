@@ -1,0 +1,16 @@
+name: DraftKings ladder
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: nba-data
+          path: data
+      - run: node nba/ladder.mjs data
