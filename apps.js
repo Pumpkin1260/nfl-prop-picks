@@ -61,7 +61,7 @@ function sum(){document.querySelectorAll('.apsum .tl').forEach(box=>{
     const w=APPS.map(a=>[a,c.filter(e=>e._win.includes(a)).length,c.filter(e=>e._val(a)).length]).filter(x=>x[2]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]);
     return`<p><b>${n}:</b> ${w.map(x=>`${x[0]} best on ${x[1]} of ${x[2]}`).join(', ')}.</p>`};
   box.innerHTML=line('straight','Straight bets')+line('parlay','Parlays, legs multiplied')})}
-const sumBox=()=>{const d=document.createElement('div');d.className='apsum';d.innerHTML=`<h3>Which app to use</h3><div class="tl"></div><p>Tap any app to type in the price you see there, and the best one updates. ${BK?'':'BetMGM always needs this for now. '}Green is the best price found. Prices move, so open that app and confirm before you bet. Ties count for both apps.</p><p>Robinhood's fee of about 2¢ a contract costs more on long shots: it is 20% of a 10¢ contract, but about 3% of a 60¢ one. ≈ marks an estimate.</p>`;return d};
+const sumBox=()=>{const d=document.createElement('div');d.className='apsum';d.innerHTML=`<h3>Which app to use</h3><div class="tl"></div><p>Tap any app to type in the price you see there, and the best one updates. ${NBA&&typeof D!=='undefined'&&D&&D.books&&D.books.BetMGM?'':'BetMGM always needs this for now. '}Green is the best price found. Prices move, so open that app and confirm before you bet. Ties count for both apps.</p><p>Robinhood's fee of about 2¢ a contract costs more on long shots: it is 20% of a 10¢ contract, but about 3% of a 60¢ one. ≈ marks an estimate.</p>`;return d};
 const mult=(legs,a)=>legs.length&&legs.every(l=>l[a])?legs.reduce((x,l)=>x*l[a],1):0;
 
 /* ---------- NFL: read the prices already printed on each card ---------- */
@@ -88,23 +88,21 @@ function nfl(){
 let RH=null;const nk=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase().replace(/(jr|sr|ii|iii)$/,'');
 const rhc=(n,s,k)=>{if(!RH||RH.date!==D.date||Date.now()-new Date(RH.at)>3*36e5)return 0;const p=RH.k[s]&&RH.k[s][nk(n)];return p&&p[k]?p[k]+2:0};
 const rhAt=()=>new Date(RH.at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-/* FanDuel and BetMGM: saved by nba/bot.mjs on the nba-data branch once the SGO_KEY secret exists */
-let BK=null;const bko=(a,x)=>{if(!BK||BK.date!==D.date||Date.now()-new Date(BK.at)>4*36e5)return 0;const p=((BK.p[a]||{})[x.s]||{})[nk(x.p.n)];return p&&p[x.n]?dec(p[x.n]):0};
-const bkAt=()=>new Date(BK.at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-const legP=x=>{const c=rhc(x.p.n,x.s,x.n);return{FanDuel:bko('FanDuel',x),BetMGM:bko('BetMGM',x),DraftKings:D.lines&&x.od?dec(x.od):0,Robinhood:c?100/c:0}};
-const nbaP=P=>{const o={FanDuel:{why:'type it in'},DraftKings:{why:'not posted yet'},Robinhood:{why:'type it in'},BetMGM:{why:'type it in'}};if(P.DraftKings)o.DraftKings={d:P.DraftKings,note:'live feed'};if(P.Robinhood)o.Robinhood={d:P.Robinhood,est:1,note:rhAt()+' with fee'};for(const a of['FanDuel','BetMGM'])if(P[a])o[a]={d:P[a],note:'as of '+bkAt()};return o};
+/* prices() and D.books come from nba/engine.js: DraftKings live, the others saved by nba/bot.mjs */
+const legP=x=>{const o=D.lines||D.books?prices(D,x.p,x.s,x.n):{};if(!o.Robinhood){const c=rhc(x.p.n,x.s,x.n);if(c)o.Robinhood=100/c}return o};
+const at4=a=>new Date(D.books[a].at).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
+const nbaP=P=>{const o={};for(const a of APPS){const b=(D.books||{})[a],on=a==='DraftKings'?D.lines:b;o[a]=P[a]?{d:P[a],est:a==='Robinhood',note:a==='DraftKings'?'live feed':(b?at4(a):rhAt())+(a==='Robinhood'?' with fee':'')}:{why:a==='DraftKings'&&!D.lines?'not posted yet':on?'line not offered':'type it in'}}return o};
 const nm=x=>`${x.p.n} ${x.n}+ ${STATS[x.s].n.toLowerCase()}`;
 function nba(){if(typeof D==='undefined'||!D)return;const S0=document.getElementById('parlay');if(S0.querySelector('.ap,.apsum'))return;
   const b=parlay(D),card=S0.dataset.live&&S0.querySelector('.pl');
-  if(b&&card){const L=b.legs.map(legP),T={FanDuel:mult(L,'FanDuel'),BetMGM:mult(L,'BetMGM'),DraftKings:mult(L,'DraftKings'),Robinhood:mult(L.map(l=>({R:l.Robinhood?l.Robinhood:0})),'R')};const o=nbaP(T),n=L.filter(l=>l.Robinhood).length;if(!T.Robinhood&&n)o.Robinhood.why=`${n} of ${L.length} legs priced`;
+  if(b&&card){const L=b.legs.map(legP),T={FanDuel:mult(L,'FanDuel'),BetMGM:mult(L,'BetMGM'),DraftKings:mult(L,'DraftKings'),Robinhood:mult(L,'Robinhood')};const o=nbaP(T),n=L.filter(l=>l.Robinhood).length;if(!T.Robinhood&&n)o.Robinhood.why=`${n} of ${L.length} legs priced`;
     (card.querySelector('.vd')||card.firstElementChild).after(strip({key:D.date+b.legs.map(nm).join(' + '),kind:'parlay',P:o,chance:b.q*100}))}
-  const box=document.createElement('div');box.className='box';const seen=new Set(),L=pool(D).sort((x,y)=>(rhc(y.p.n,y.s,y.n)>0)-(rhc(x.p.n,x.s,x.n)>0)||y.ev-x.ev).filter(x=>!seen.has(x.p.id)&&seen.add(x.p.id)).slice(0,8);
-  box.innerHTML='<h2>Best app for straight bets</h2><p class="mu">Steady props from games that have not started. Ones with more than one price come first.</p>'+(L.length?'':'<p>No straight bets pass my checks right now.</p>');
-  for(const x of L){const d=document.createElement('div');d.className='apb';d.innerHTML=`<h4>${h(nm(x))}</h4><small>${x.p.t} vs ${oppOf(D,x.p.t)}. Hit in ${x.h} of his last 10.</small>`;d.append(strip({key:D.date+nm(x),kind:'straight',P:nbaP(legP(x)),chance:x.q*100}));box.append(d)}
+  const box=document.createElement('div');box.className='box';const seen=new Set(),L=pool(D).sort((x,y)=>y.ev-x.ev||y.back-x.back).filter(x=>!seen.has(x.p.id)&&seen.add(x.p.id)).slice(0,8);
+  box.innerHTML='<h2>Best app for straight bets</h2><p class="mu">Props that pass at least 3 of my 5 checks, then ranked by value at the best price I can find in any app.</p>'+(L.length?'':'<p>No straight bets pass my checks right now.</p>');
+  for(const x of L){const d=document.createElement('div');d.className='apb';d.innerHTML=`<h4>${h(nm(x))}</h4><small>${x.p.t} vs ${oppOf(D,x.p.t)}. <b style="color:var(--ink)">Backed by ${x.back} of 5:</b> ${x.why.filter(k=>k[1]).map(k=>h(k[0])).join(', ')}.${x.app?` ${x.ev>=1?'<b style="color:light-dark(#14743a,#5fdc92)">Bet</b>':'<b>Skip</b>'} at ${am(dec(x.od))} on ${x.app}.`:''}</small>`;d.append(strip({key:D.date+nm(x),kind:'straight',P:nbaP(legP(x)),chance:x.q*100}));box.append(d)}
   const sb=sumBox();const lastBox=[...S0.children].pop();if(lastBox)lastBox.after(sb);else S0.append(sb);sb.after(box);sum()}
 
 if(NBA){const el=document.getElementById('parlay');const go=()=>{try{nba()}catch(e){console.error(e)}};new MutationObserver(go).observe(el,{childList:true});go();
   fetch('robinhood.json').then(r=>r.json()).then(j=>{j.k={};for(const s in j.p){j.k[s]={};for(const n in j.p[s])j.k[s][nk(n)]=j.p[s][n]}RH=j;drawParlay()}).catch(()=>{});
-  fetch('https://raw.githubusercontent.com/Pumpkin1260/nfl-prop-picks/nba-data/books.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():Promise.reject()).then(j=>{BK=j;if(typeof D!=='undefined'&&D)drawParlay()}).catch(()=>{});
 }else{nfl();const m=document.getElementById('hub-props-lst');let q=0;m&&new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;nfl()})}}).observe(m,{childList:true})}
 })();
