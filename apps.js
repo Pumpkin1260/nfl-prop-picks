@@ -47,7 +47,7 @@ function strip(o){
     else if(win.length){
       const nx=have.filter(x=>!win.includes(x[0])).sort((a,b)=>b[1].d-a[1].d)[0],soft=have.some(x=>win.includes(x[0])&&x[1].est);
       t=`<b>${win.length>1?'Tie: '+win.join(' and '):win[0]+(soft?' looks best':' is best')}${miss.length?' so far':''}.</b>`+(nx?` A $10 win pays $${(10*(mx-1)).toFixed(2)} profit, against $${(10*(nx[1].d-1)).toFixed(2)} at ${nx[0]}.`:'');
-    }else t=have.length?`Only ${have[0][0]} has a price here.`:'No prices yet.';
+    }else t=have.length?`Of your four apps, only ${have[0][0]} has a price right now.`:'No prices yet.';
     if(o.chance&&have.length&&!o.diff)t+=` Needs ${need.toFixed(0)}% to break even at the best price, and my estimate is ${Math.round(o.chance)}%.`+(o.chance<=need?' Still a skip on price.':'');
     if(o.kind==='parlay')t+=o.same?' These totals multiply the legs. Apps reprice same-game parlays, so type in each bet slip\'s real total before you choose.':' These totals multiply the legs, so check the total on the bet slip.';
     const RK=o.diff?[]:ranked(Object.fromEntries(have.map(([a,x])=>[a,x.d])),o.X);el.innerHTML=`<div class="r4">${v.map(([a,x])=>`<button type="button" data-a="${a}" class="${win.includes(a)?'best':''}" aria-label="${a}, ${x?am(x.d):'no price'}. Change price"><span>${a}</span><b>${x?(x.est?'≈':'')+am(x.d):'Add price'}</b><em>${win.includes(a)?(win.length>1?'Tied':'Best')+(x.mine||x.note?', ':''):''}${x?(x.mine?'you typed this':x.note||''):h((o.P[a]||{}).why||'not loaded')}</em></button>`).join('')}</div>`+
