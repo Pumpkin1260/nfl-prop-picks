@@ -33,6 +33,9 @@ async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);
   E.straights(D).forEach((x,i)=>L.push({id:date+'-s'+(i+1),kind:'straight',date,locked,status:'pending',call:x.ev>=1?'Bet':'Skip',u:x.ev>=1?.5:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[leg(x)]}));
   if(L.length)store.plays=[...store.plays.filter(p=>p.date!==date),...L];console.log('saved',L.length,'plays for',date)}
 
+// last price seen before each game starts, to compare with the price we took
+async function closing(){const legs=store.plays.flatMap(p=>p.legs).filter(l=>l.st==='pending');if(!legs.length)return;const games=(await E.board(etd(0))).filter(g=>g.st==='pre'&&new Date(g.d)>now()&&legs.some(l=>l.g===g.id));if(!games.length)return;const D={games};await E.loadLines(D);let n=0;for(const l of legs){if(!games.some(g=>g.id===l.g))continue;const r=((((D.lines||{})[l.id]||{})[l.s]||{}).m||[]).find(x=>x[0]===l.n);if(r){l.cl=r[1];n++}}console.log('updated',n,'current prices')}
+
 async function gradeAll(){const open=store.plays.filter(p=>['pending','live'].includes(p.status)||p.legs.some(l=>['pending','live'].includes(l.st)));const ids=[...new Set(open.flatMap(p=>p.legs.map(l=>l.g)))];if(!ids.length)return;const b=await boxes(ids);open.forEach(p=>grade(p,b));console.log('checked',ids.length,'games')}
 
 const nk=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase().replace(/(jr|sr|ii|iii)$/,'');
@@ -44,5 +47,5 @@ async function books(){const key=process.env.SGO_KEY;if(!key)return console.log(
   do{const u=`https://api.sportsgameodds.com/v2/events?leagueID=NBA&oddsAvailable=true&includeAltLines=true&bookmakerID=fanduel,betmgm&limit=20&startsAfter=${now().toISOString()}&startsBefore=${new Date(z).toISOString()}${cur?'&cursor='+encodeURIComponent(cur):''}`;const r=await fetch(u,{headers:{'x-api-key':key}});if(!r.ok)return console.log('odds service answered',r.status);const j=await r.json();ev.push(...(j.data||[]));cur=j.nextCursor}while(cur&&ev.length<30);
   const b=parseBooks(ev);console.log('odds for',ev.length,'games; unused stats:',b.unknown.join(', ')||'none');if(ev.length)write('books.json',{at:now().toISOString(),date:iso(etd(0)),...b})}
 
-if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,savePlays,books])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
+if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,savePlays,closing,books])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
   if(JSON.stringify(store.plays)!==before){store.updated=now().toISOString();write('plays.json',store)}}
