@@ -1,48 +1,11 @@
 name: NBA plays and results
 on:
-  schedule:
-    - cron: '3,13,23,33,43,53 0-7,15-23 * * *'
-  push:
-    branches: [main]
   workflow_dispatch:
-    inputs:
-      watch:
-        description: Keep running every 10 minutes until tonight's games end
-        type: boolean
-        default: true
-      debug:
-        description: Log what the odds service sends
-        type: boolean
-        default: false
-permissions:
-  contents: write
-concurrency:
-  group: nba-data
 jobs:
-  run:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: nba-data
-          path: data
-      - name: Save plays, grade results, pull prices
-        env:
+      - env:
           PROPLINE_KEY: ${{ secrets.PROPLINE_KEY }}
-          WATCH: ${{ inputs.watch }}
-          DEBUG_PL: ${{ inputs.debug && '1' || '0' }}
-        run: |
-          git -C data config user.name "nba-bot"
-          git -C data config user.email "nba-bot@users.noreply.github.com"
-          end=$(( $(date +%s) + 20000 ))
-          while true; do
-            ok=0; node nba/bot.mjs data || ok=1
-            git -C data add -A
-            git -C data diff --cached --quiet || { git -C data commit -qm "Update NBA plays"; git -C data pull -q --rebase; git -C data push -q; }
-            [ "$WATCH" = "true" ] || exit $ok
-            [ -f /tmp/nba-done ] && exit $ok
-            [ $(date +%s) -lt $end ] || exit $ok
-            sleep 600
-          done
+        run: node nba/probe.mjs
