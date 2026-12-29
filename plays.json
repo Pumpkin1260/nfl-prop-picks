@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
+   "locked": "2026-12-29T23:49:39.595Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -145,13 +145,42 @@
   {
    "id": "2026-12-29-s1",
    "kind": "straight",
-   "app": "DraftKings",
+   "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
+   "locked": "2026-12-29T23:49:39.595Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.3021,
+   "d": 1.266,
+   "q": 0.803,
+   "legs": [
+    {
+     "id": "4396909",
+     "p": "Aaron Nesmith",
+     "t": "IND",
+     "o": "LAC",
+     "s": "PTS",
+     "n": 10,
+     "od": -376,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.803,
+     "em": 30.7,
+     "g": "401910213",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-s2",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-29",
+   "locked": "2026-12-29T23:49:39.595Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.3049,
    "q": 0.772,
    "legs": [
     {
@@ -161,7 +190,7 @@
      "o": "OKC",
      "s": "PTS",
      "n": 15,
-     "od": -331,
+     "od": -328,
      "app": "DraftKings",
      "back": 4,
      "q": 0.772,
@@ -172,11 +201,40 @@
    ]
   },
   {
-   "id": "2026-12-29-s2",
+   "id": "2026-12-29-s3",
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
+   "locked": "2026-12-29T23:49:39.595Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2222,
+   "q": 0.819,
+   "legs": [
+    {
+     "id": "4702382",
+     "p": "Tristan da Silva",
+     "t": "ORL",
+     "o": "CHA",
+     "s": "PA",
+     "n": 10,
+     "od": -450,
+     "app": "BetMGM",
+     "back": 4,
+     "q": 0.819,
+     "em": 32,
+     "g": "401910212",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-s4",
+   "kind": "straight",
+   "app": "BetMGM",
+   "date": "2026-12-29",
+   "locked": "2026-12-29T23:49:39.595Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -201,92 +259,34 @@
    ]
   },
   {
-   "id": "2026-12-29-s3",
+   "id": "2026-12-29-s5",
    "kind": "straight",
-   "app": "BetMGM",
+   "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
+   "locked": "2026-12-29T23:49:39.595Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
    "d": 1.2222,
-   "q": 0.818,
+   "q": 0.812,
    "legs": [
     {
-     "id": "4702382",
-     "p": "Tristan da Silva",
+     "id": "4277847",
+     "p": "Wendell Carter Jr.",
      "t": "ORL",
      "o": "CHA",
-     "s": "PA",
-     "n": 10,
-     "od": -450,
-     "app": "BetMGM",
-     "back": 4,
-     "q": 0.818,
-     "em": 32,
-     "g": "401910212",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-29-s4",
-   "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.2347,
-   "q": 0.804,
-   "legs": [
-    {
-     "id": "4396909",
-     "p": "Aaron Nesmith",
-     "t": "IND",
-     "o": "LAC",
      "s": "PTS",
-     "n": 10,
-     "od": -426,
-     "app": "Robinhood",
+     "n": 7,
+     "od": -450,
+     "app": "FanDuel",
      "back": 4,
-     "q": 0.804,
-     "em": 30.7,
-     "g": "401910213",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-29-s5",
-   "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-29",
-   "locked": "2026-12-29T23:39:05.020Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1764,
-   "q": 0.842,
-   "legs": [
-    {
-     "id": "4433083",
-     "p": "Cam Spencer",
-     "t": "MEM",
-     "o": "SA",
-     "s": "REB",
-     "n": 2,
-     "od": -567,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.842,
-     "em": 30.9,
-     "g": "401910215",
+     "q": 0.812,
+     "em": 31.3,
+     "g": "401910212",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-29T23:39:05.630Z"
+ "updated": "2026-12-29T23:49:40.246Z"
 }
