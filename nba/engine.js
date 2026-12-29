@@ -27,13 +27,16 @@ function chance(D,p,s,n){const g=p.g,l=g.slice(0,10),r=g.slice(0,15).map(STATS[s
 // DraftKings' main over/under, with the book's margin removed, turned into an average and then into any "N or more" line.
 // On 2026-27 opening prices, 60% of this plus 40% of the model above was the most accurate mix.
 const DPH={PTS:.1,REB:.04,AST:.04,'3PM':.1,PRA:.06,PR:.08,PA:.08},DM=new WeakMap();
-function dkMean(D,p,s){const e=((D.lines||{})[p.id]||{})[s];if(!e||!e.ou)return null;if(DM.has(e))return DM.get(e);const[L,o,u]=e.ou,f=imp(o)/(imp(o)+imp(u)),n=Math.ceil(L);let a=.02,b=90;for(let i=0;i<40;i++){const m=(a+b)/2;if(atLeast(m,DPH[s]||.1,n)<f)a=m;else b=m}DM.set(e,a);return a}
-function best(D,p,s,n){const c=chance(D,p,s,n),m=dkMean(D,p,s);return m==null?c:.4*c+.6*atLeast(m,DPH[s]||.1,n)}
+function lineMean(s,L,o,u){const f=imp(o)/(imp(o)+imp(u)),n=Math.ceil(L);let a=.02,b=90;for(let i=0;i<40;i++){const m=(a+b)/2;if(atLeast(m,DPH[s]||.1,n)<f)a=m;else b=m}return a}
+function dkMean(D,p,s){const e=((D.lines||{})[p.id]||{})[s];if(!e||!e.ou)return null;if(!DM.has(e))DM.set(e,lineMean(s,...e.ou.slice(0,3)));return DM.get(e)}
+// middle of every sportsbook's main line (saved by bot.mjs) when at least 3 books agree to post one, else DraftKings alone
+function marketMean(D,p,s){const b=fresh4(D,'Market'),v=b&&b[s]&&b[s][nameKey(p.n)];return v&&v[1]>=3?v[0]:dkMean(D,p,s)}
+function best(D,p,s,n){const c=chance(D,p,s,n),m=marketMean(D,p,s);return m==null?c:.4*c+.6*atLeast(m,DPH[s]||.1,n)}
 const inj=(D,p)=>D.inj[p.n];
 function daysOff(D,p){const q=new Date(D.date+'T12:00:00'),[mo,da]=p.g[0][0].split('/').map(Number),l=new Date(q.getFullYear(),mo-1,da,12);if(l>q)l.setFullYear(l.getFullYear()-1);return Math.round((q-l)/864e5)}
 function ready(D,p){const x=inj(D,p),l=p.g.slice(0,10),m=avg(l.map(r=>r[2]));const q=new Date(D.date+'T12:00:00'),[mo,da]=p.g[0][0].split('/').map(Number);let last=new Date(q.getFullYear(),mo-1,da,12);if(last>q)last.setFullYear(last.getFullYear()-1);return(!x||x.s==='Probable')&&p.g.length>=15&&avg(p.g.slice(0,5).map(r=>r[2]))>=24&&mins(D,p).exp>=24&&p.g[0][2]>=.6*m&&(q-last)/864e5<=10}
 // ---- prices from all four apps. D.books={FanDuel:{at,p:{PTS:{name:{'20':odds}}}},BetMGM:...,Robinhood:{at,p: cents}}
-const BOOKS=['FanDuel','DraftKings','Robinhood','BetMGM'],LIFE={FanDuel:4,BetMGM:4,Robinhood:1.5},RHFEE=2;
+const BOOKS=['FanDuel','DraftKings','Robinhood','BetMGM'],LIFE={FanDuel:4,BetMGM:4,Market:4,Robinhood:1.5},RHFEE=2;
 const nameKey=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase().replace(/(jr|sr|ii|iii)$/,'');
 const fresh4=(D,a)=>{const b=(D.books||{})[a];return b&&Date.now()-new Date(b.at)<LIFE[a]*36e5?b.p:null};
 // decimal price of "n or more" at each app that offers it right now

@@ -2,7 +2,7 @@
 // (when the PROPLINE_KEY secret exists) saves FanDuel and BetMGM prices. Usage: node nba/bot.mjs <data folder>
 import fs from 'node:fs';
 const here=new URL('.',import.meta.url),out=process.argv[2]||'data',now=()=>new Date();
-const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,grade,boxes,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
+const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',here))));
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(`${out}/${f}`))}catch{return d}},write=(f,o)=>fs.writeFileSync(`${out}/${f}`,JSON.stringify(o,null,1));
 const etd=k=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+k*864e5)).map(x=>[x.type,x.value]));return p.year+p.month+p.day};
@@ -15,7 +15,7 @@ async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);
   const first=Math.min(...games.map(g=>+new Date(g.d))),left=(first-Date.now())/36e5;
   if(left<=0||games.some(g=>g.st!=='pre'))return console.log('first game started, plays are locked');
   if(left>5)return console.log('too early to save plays');
-  const D=await E.loadSlate(ds);await E.loadLines(D);D.books=bk.days[date]||null;if(!D.lines)return console.log('no DraftKings props yet');if(D.bad)return console.log('team data incomplete, trying next run');
+  const D=await E.loadSlate(ds);await E.loadLines(D);D.books=bk.days[date]||null;if(!E.hasPrices(D))return console.log('no prices yet');if(D.bad)return console.log('team data incomplete, trying next run');
   if(Date.now()>=first)return console.log('games started while loading');
   const leg=x=>({id:x.p.id,p:x.p.n,t:x.p.t,o:(g=>g.h===x.p.t?g.a:g.h)(D.games.find(g=>g.id===x.G)),s:x.s,n:x.n,od:x.od,app:x.app,back:x.back,q:+x.q.toFixed(3),em:+E.mins(D,x.p).exp.toFixed(1),g:x.G,st:'pending'}),locked=now().toISOString(),L=[];
   const b=E.parlay(D);if(b)L.push({id:date+'-parlay',kind:'parlay',app:b.app,date,locked,status:'pending',call:b.ev>=1?'Bet':'Skip',u:b.ev>=1?.5:0,d:+b.d.toFixed(4),q:+b.q.toFixed(3),legs:b.legs.map(leg)});
@@ -31,7 +31,12 @@ const nk=s=>s.normalize('NFD').replace(/[^a-z]/gi,'').toLowerCase().replace(/(jr
 const MK={player_points:'PTS',player_rebounds:'REB',player_assists:'AST',player_threes:'3PM',player_points_rebounds_assists:'PRA',player_points_rebounds:'PR',player_points_assists:'PA'};
 const mkt=k=>MK[String(k).replace(/_alternate$|^alternate_/,'')];
 const usd=o=>{const v=parseFloat(o.price_american??o.price);return !v?0:Math.abs(v)>=100?Math.round(v):v>1?E.am(v):0}; // American or decimal in, American out
-export function parsePropLine(events){const o={FanDuel:{},BetMGM:{}};for(const ev of events)for(const b of ev.bookmakers||[]){const a={fanduel:'FanDuel',betmgm:'BetMGM'}[b.key];if(!a)continue;for(const m of b.markets||[]){const s=mkt(m.key);if(!s)continue;for(const x of m.outcomes||[]){if(!/^over$/i.test(x.name||x.side||''))continue;const n=x.description||x.player||x.player_name,l=parseFloat(x.point),od=usd(x);if(!n||!(l>0)||!od)continue;((o[a][s]=o[a][s]||{})[nk(n)]=o[a][s][nk(n)]||{})[Math.floor(l)+1]=od}}}return o}
+export function parsePropLine(events){const o={FanDuel:{},BetMGM:{},Market:{}},M={};for(const ev of events)for(const b of ev.bookmakers||[]){const a={fanduel:'FanDuel',betmgm:'BetMGM'}[b.key],P={};for(const m of b.markets||[]){const s=mkt(m.key);if(!s||m.period||m.suspended_at)continue;for(const x of m.outcomes||[]){const n=x.description||x.player,l=parseFloat(x.point),od=usd(x),side=String(x.name||x.side||'').toLowerCase(),mile=side.match(/^(\d+)\+/);if(!n||!od)continue;
+    if(l>0&&(side==='over'||side==='under')&&l%1){const k=s+'|'+nk(n)+'|'+l;(P[k]=P[k]||{})[side]=od}
+    const N=mile?+mile[1]:side==='over'&&l>0?Math.floor(l)+1:0;if(a&&N)((o[a][s]=o[a][s]||{})[nk(n)]=o[a][s][nk(n)]||{})[N]=od}}
+    const best={};for(const k in P){const{over,under}=P[k];if(!over||!under)continue;const t=E.imp(over)+E.imp(under);if(t<1.005||t>1.16)continue;const[s,n,l]=k.split('|'),q=s+'|'+n,g=Math.abs(E.imp(over)-E.imp(under));if(!best[q]||g<best[q][0])best[q]=[g,E.lineMean(s,+l,over,under)]}
+    for(const q in best)(M[q]=M[q]||[]).push(best[q][1])}
+  for(const q in M){const[s,n]=q.split('|'),v=M[q].sort((a,b)=>a-b),h=v.length>>1;(o.Market[s]=o.Market[s]||{})[n]=[+(v.length%2?v[h]:(v[h-1]+v[h])/2).toFixed(2),v.length]}return o}
 
 const bk=read('books.json',{days:{}});bk.days=bk.days||{};
 const day=d=>bk.days[d]=bk.days[d]||{};
@@ -42,8 +47,8 @@ async function sportsbooks(){const key=(process.env.PROPLINE_KEY||'').trim().rep
   console.log('key looks like:',key.length,'characters,',/\s/.test(key)?'has a space inside':'no spaces',/^https?:/.test(key)?', is a web address':'');
   const by={};for(const e of list(await get('events'))){const t=new Date(e.commence_time),d=iso(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(t).replace(/-/g,''));if(t>now()&&(d===iso(etd(0))||d===iso(etd(1))))(by[d]=by[d]||[]).push(e.id)}
   for(const d in by){const old=day(d).FanDuel;if(old&&Date.now()-new Date(old.at)<(process.env.DEBUG_PL==='1'?0:d===iso(etd(0))?14:110)*6e4)continue;const ev=[];for(const id of by[d]){let ks=Object.keys(MK);try{const k=list(await get(`events/${id}/markets`)).map(m=>m.key||m).filter(k=>typeof k==='string'&&mkt(k));if(k.length)ks=[...new Set(k)]}catch{}ev.push(await get(`events/${id}/odds?markets=${ks.join(',')}`));await new Promise(r=>setTimeout(r,250))}
-    if(process.env.DEBUG_PL==='1'){const id=by[d][0];const raw=await get(`events/${id}/markets`);console.log('RAWMK',JSON.stringify(raw).slice(0,6000));const e=ev[0];console.log('BOOKS',(e.bookmakers||[]).map(b=>b.key+':'+(b.markets||[]).map(m=>m.key+'='+(m.outcomes||[]).length).join(',')).join(' || ').slice(0,5000));const f=(e.bookmakers||[]).find(b=>b.key==='fanduel');console.log('SAMPLE',JSON.stringify(f&&f.markets[0]).slice(0,900))}
-    const o=parsePropLine(ev);for(const a of['FanDuel','BetMGM'])if(Object.keys(o[a]).length)day(d)[a]={at:now().toISOString(),p:o[a]};console.log('PropLine',d,ev.length,'games',['FanDuel','BetMGM'].map(a=>a+' '+Object.entries(o[a]).map(([s,v])=>s+':'+Object.keys(v).length).join(' ')).join(' | '))}}
+    if(process.env.DEBUG_PL==='1')console.log('BOOKS',[...new Set(ev.flatMap(e=>(e.bookmakers||[]).map(b=>b.key)))].sort().join(' '));
+    const o=parsePropLine(ev);for(const a of['FanDuel','BetMGM','Market'])if(Object.keys(o[a]).length)day(d)[a]={at:now().toISOString(),p:o[a]};console.log('PropLine',d,ev.length,'games',['FanDuel','BetMGM'].map(a=>a+' '+Object.entries(o[a]).map(([s,v])=>s+':'+Object.values(v).reduce((q,z)=>q+Object.keys(z).length,0)).join(' ')).join(' | '),'| market lines',Object.values(o.Market).reduce((q,v)=>q+Object.keys(v).length,0))}}
 const saveBooks=()=>{for(const d in bk.days)if(d<iso(etd(0)))delete bk.days[d];write('books.json',bk)};
 
 if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,robinhood,sportsbooks,saveBooks,savePlays,closing])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
