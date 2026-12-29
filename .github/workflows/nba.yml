@@ -31,13 +31,14 @@ jobs:
       - name: Save plays, grade results, pull prices
         env:
           PROPLINE_KEY: ${{ secrets.PROPLINE_KEY }}
-          WATCH: ${{ inputs.watch }}
+          WATCH: ${{ inputs.watch || github.event_name == 'schedule' }}
           DEBUG_PL: ${{ inputs.debug && '1' || '0' }}
         run: |
           git -C data config user.name "nba-bot"
           git -C data config user.email "nba-bot@users.noreply.github.com"
           end=$(( $(date +%s) + 20000 ))
           while true; do
+            git pull -q --ff-only || true
             ok=0; node nba/bot.mjs data || ok=1
             git -C data add -A
             git -C data diff --cached --quiet || { git -C data commit -qm "Update NBA plays"; git -C data pull -q --rebase; git -C data push -q; }

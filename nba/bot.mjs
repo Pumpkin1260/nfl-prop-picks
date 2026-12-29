@@ -2,28 +2,32 @@
 // (when the PROPLINE_KEY secret exists) saves FanDuel and BetMGM prices. Usage: node nba/bot.mjs <data folder>
 import fs from 'node:fs';
 const here=new URL('.',import.meta.url),out=process.argv[2]||'data',now=()=>new Date();
-const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
+const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,trackRow,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',here))));
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(`${out}/${f}`))}catch{return d}},write=(f,o)=>fs.writeFileSync(`${out}/${f}`,JSON.stringify(o,null,1));
 const etd=k=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+k*864e5)).map(x=>[x.type,x.value]));return p.year+p.month+p.day};
 const iso=d=>`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`;
 const store=read('plays.json',{plays:[]}),before=JSON.stringify(store.plays);
+const tk=read('track.json',{rows:[]}),tkBefore=JSON.stringify(tk.rows);
 
 export const grade=E.grade,boxes=E.boxes;
 
 async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);if(!games.length)return console.log('no games today');
   const first=Math.min(...games.map(g=>+new Date(g.d))),left=(first-Date.now())/36e5;
   if(left<=0||games.some(g=>g.st!=='pre'))return console.log('first game started, plays are locked');
-  if(left>5)return console.log('too early to save plays');
+  if(left>10)return console.log('too early to save plays');
   const D=await E.loadSlate(ds);await E.loadLines(D);D.books=bk.days[date]||null;if(!E.hasPrices(D))return console.log('no prices yet');if(D.bad)return console.log('team data incomplete, trying next run');
   if(Date.now()>=first)return console.log('games started while loading');
   const leg=x=>({id:x.p.id,p:x.p.n,t:x.p.t,o:(g=>g.h===x.p.t?g.a:g.h)(D.games.find(g=>g.id===x.G)),s:x.s,n:x.n,od:x.od,app:x.app,back:x.back,q:+x.q.toFixed(3),em:+E.mins(D,x.p).exp.toFixed(1),g:x.G,st:'pending'}),locked=now().toISOString(),L=[];
   const b=E.parlay(D);if(b)L.push({id:date+'-parlay',kind:'parlay',app:b.app,date,locked,status:'pending',call:b.ev>=1?'Bet':'Skip',u:b.ev>=1?.5:0,d:+b.d.toFixed(4),q:+b.q.toFixed(3),legs:b.legs.map(leg)});
   E.straights(D).forEach((x,i)=>L.push({id:date+'-s'+(i+1),kind:'straight',app:x.app,date,locked,status:'pending',call:x.ev>=1?'Bet':'Skip',u:x.ev>=1?.5:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[leg(x)]}));
+  // the first price given for each pick, kept even if the pick is swapped out later, so the tracker is fair
+  let nw=0;for(const p of L)for(const l of p.legs){const r={d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:p.kind==='parlay'?p.app:l.app||p.app,g:l.g,tip:games.find(g=>g.id===l.g).d,od:l.od,at:locked};if(!tk.rows.some(x=>x.d===r.d&&x.id===r.id&&x.s===r.s&&x.n===r.n&&x.app===r.app)){tk.rows.push(r);nw++}}console.log('tracking',nw,'new prices');
+  if(left>5)return console.log('too early to save plays');
   if(L.length)store.plays=[...store.plays.filter(p=>p.date!==date),...L];console.log('saved',L.length,'plays for',date)}
 
 // last price seen before each game starts, to compare with the price we took
-async function closing(){const legs=store.plays.flatMap(p=>p.legs).filter(l=>l.st==='pending');if(!legs.length)return;const games=(await E.board(etd(0))).filter(g=>g.st==='pre'&&new Date(g.d)>now()&&legs.some(l=>l.g===g.id));if(!games.length)return;const D={games,books:bk.days[iso(etd(0))]||null};await E.loadLines(D);let n=0;for(const l of legs){if(!games.some(g=>g.id===l.g))continue;const r=E.prices(D,{id:l.id,n:l.p},l.s,l.n)[l.app||'DraftKings'];if(r){l.cl=E.am(r);n++}}console.log('updated',n,'current prices')}
+async function closing(){const date=iso(etd(0)),rows=tk.rows.filter(r=>r.d===date&&new Date(r.tip)>now());if(!rows.length)return;const games=(await E.board(etd(0))).filter(g=>g.st==='pre'&&new Date(g.d)>now()&&rows.some(r=>r.g===g.id));if(!games.length)return;const D={games,books:bk.days[date]||null};await E.loadLines(D);let n=0;for(const r of rows){const g=games.find(g=>g.id===r.g);if(!g)continue;r.tip=g.d;const v=E.prices(D,{id:r.id,n:r.p},r.s,r.n)[r.app];if(v){r.cl=E.am(v);r.ct=r.app==='DraftKings'?now().toISOString():D.books[r.app].at;n++}}console.log('updated',n,'of',rows.length,'current prices')}
 
 async function gradeAll(){const open=store.plays.filter(p=>['pending','live'].includes(p.status)||p.legs.some(l=>['pending','live'].includes(l.st)));const ids=[...new Set(open.flatMap(p=>p.legs.map(l=>l.g)))];if(!ids.length)return;const b=await boxes(ids);open.forEach(p=>grade(p,b));console.log('checked',ids.length,'games')}
 
@@ -49,7 +53,7 @@ async function robinhood(){const all=[];for(const s of['PTS','REB','AST','3PT'])
 async function sportsbooks(){const key=(process.env.PROPLINE_KEY||'').trim().replace(/^["']|["']$/g,'');if(!key)return console.log('no PROPLINE_KEY secret, skipping FanDuel and BetMGM');const get=async p=>{const r=await fetch('https://api.prop-line.com/v1/sports/basketball_nba/'+p,{headers:{'X-API-Key':key}});if(!r.ok)throw new Error('PropLine answered '+r.status+' '+(await r.text()).split(key).join('[key]').slice(0,300));return r.json()},list=j=>Array.isArray(j)?j:j.data||j.events||j.markets||[];
   console.log('key looks like:',key.length,'characters,',/\s/.test(key)?'has a space inside':'no spaces',/^https?:/.test(key)?', is a web address':'');
   const by={};for(const e of list(await get('events'))){const t=new Date(e.commence_time),d=iso(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(t).replace(/-/g,''));if(t>now()&&(d===iso(etd(0))||d===iso(etd(1))))(by[d]=by[d]||[]).push(e.id)}
-  for(const d in by){const old=day(d).FanDuel;if(old&&day(d).Others&&Date.now()-new Date(old.at)<(process.env.DEBUG_PL==='1'?0:d===iso(etd(0))?14:110)*6e4)continue;const ev=[];for(const id of by[d]){const ks=Object.keys(MK);ev.push(await get(`events/${id}/odds?markets=${ks.join(',')}`));await new Promise(r=>setTimeout(r,250))}
+  for(const d in by){const old=day(d).FanDuel;if(old&&day(d).Others&&Date.now()-new Date(old.at)<(process.env.DEBUG_PL==='1'?0:d!==iso(etd(0))?110:+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hourCycle:'h23'}).format(now())<16?44:14)*6e4)continue;const ev=[];for(const id of by[d]){const ks=Object.keys(MK);ev.push(await get(`events/${id}/odds?markets=${ks.join(',')}`));await new Promise(r=>setTimeout(r,250))}
     if(process.env.DEBUG_PL==='1')console.log('BOOKS',[...new Set(ev.flatMap(e=>(e.bookmakers||[]).map(b=>b.key)))].sort().join(' '));
     const o=parsePropLine(ev);for(const a of['FanDuel','BetMGM','Market','Others'])if(Object.keys(o[a]).length)day(d)[a]={at:now().toISOString(),p:o[a]};console.log('PropLine',d,ev.length,'games',['FanDuel','BetMGM'].map(a=>a+' '+Object.entries(o[a]).map(([s,v])=>s+':'+Object.values(v).reduce((q,z)=>q+Object.keys(z).length,0)).join(' ')).join(' | '),'| market lines',Object.values(o.Market).reduce((q,v)=>q+Object.keys(v).length,0))}}
 const saveBooks=()=>{for(const d in bk.days)if(d<iso(etd(0)))delete bk.days[d];fs.writeFileSync(`${out}/books.json`,JSON.stringify(bk))};
@@ -67,5 +71,6 @@ async function nflOdds(){const key=(process.env.PROPLINE_KEY||'').trim();if(!key
 
 if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,robinhood,sportsbooks,saveBooks,savePlays,closing,nflOdds])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
   if(JSON.stringify(store.plays)!==before){store.updated=now().toISOString();write('plays.json',store)}
+  if(JSON.stringify(tk.rows)!==tkBefore){tk.updated=now().toISOString();fs.writeFileSync(`${out}/track.json`,JSON.stringify(tk).replace(/\},\{/g,'},\n{'))}
   // tell the watch loop to stop once nothing is left to save or grade
   try{const g=await E.board(etd(0)),h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(now())%24,open=store.plays.some(p=>p.legs.some(l=>['pending','live'].includes(l.st)));if(!open&&(h<9||!g.some(x=>x.st==='pre')))fs.writeFileSync('/tmp/nba-done','1')}catch{}}

@@ -86,6 +86,12 @@ function straights(D){return straightList(D,5)}
 // players whose minutes should rise because teammates are newly out: the one spot where overs at opening prices held up
 function newsSpots(D){const now=new Date();return D.players.filter(p=>{const x=inj(D,p),G=D.games.find(g=>g.h===p.t||g.a===p.t);return(!x||x.s==='Probable')&&G&&new Date(G.d)>now&&mins(D,p).net>=20&&mins(D,p).exp>=20&&(D.lines||mean(D,p,'PTS')>avg(p.g.slice(0,10).map(STATS.PTS.f))+1)}).map(p=>{const M=mins(D,p),o=p.g.slice(0,10),L=['PTS','PRA','PA'].map(s=>{const e=((D.lines||{})[p.id]||{})[s];return e&&e.ou?{s,l:e.ou[0],od:e.ou[1],op:e.ou[3],c:best(D,p,s,Math.ceil(e.ou[0]))}:null}).filter(Boolean).sort((a,b)=>b.c-imp(b.od)-a.c+imp(a.od));return{p,M,x:L[0]||null,pts:avg(o.map(STATS.PTS.f)),mu:mean(D,p,'PTS')}}).sort((a,b)=>(b.x?b.x.c-imp(b.x.od):-1)-(a.x?a.x.c-imp(a.x.od):-1)||b.M.exp-a.M.exp)}
 
+// ---- price tracker. A row keeps the first price given for a pick and the last one seen before its game: {d,id,p,s,n,app,g,tip,od,at,cl,ct}
+// up = how much more likely the last price makes it than the first (above 0 means we got the better price)
+// done = its game started and the last price is from the final 90 minutes, so it can count
+function trackRow(r){const t=+new Date(r.tip),on=Date.now()<t,ok=!!r.cl&&t-new Date(r.ct)<=54e5;return{on,done:!on&&ok,up:r.cl?imp(r.cl)-imp(r.od):0}}
+function trackSum(T){const L=T.map(trackRow).filter(x=>x.done),beat=L.filter(x=>x.up>.001).length,same=L.filter(x=>Math.abs(x.up)<=.001).length;return{n:L.length,beat,same,worse:L.length-beat-same,avg:L.length?L.reduce((a,x)=>a+x.up,0)/L.length:0}}
+
 // ---- grading, shared by the page and nba/bot.mjs
 function grade(play,box){ // box[gameId]={state,p:{athleteId:{min,PTS,REB,AST,3PM}}}
   for(const l of play.legs){const b=box[l.g];if(!b||['won','lost','void'].includes(l.st))continue;const x=b.p[l.id],f={PTS:['PTS'],REB:['REB'],AST:['AST'],'3PM':['3PM'],PRA:['PTS','REB','AST'],PR:['PTS','REB'],PA:['PTS','AST']}[l.s];
