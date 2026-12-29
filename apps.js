@@ -95,7 +95,7 @@ const legP=x=>{const c=rhc(x.p.n,x.s,x.n);return{FanDuel:bko('FanDuel',x),BetMGM
 const nbaP=P=>{const o={FanDuel:{why:'type it in'},DraftKings:{why:'not posted yet'},Robinhood:{why:'type it in'},BetMGM:{why:'type it in'}};if(P.DraftKings)o.DraftKings={d:P.DraftKings,note:'live feed'};if(P.Robinhood)o.Robinhood={d:P.Robinhood,est:1,note:rhAt()+' with fee'};for(const a of['FanDuel','BetMGM'])if(P[a])o[a]={d:P[a],note:'as of '+bkAt()};return o};
 const nm=x=>`${x.p.n} ${x.n}+ ${STATS[x.s].n.toLowerCase()}`;
 function nba(){if(typeof D==='undefined'||!D)return;const S0=document.getElementById('parlay');if(S0.querySelector('.ap,.apsum'))return;
-  const b=parlay(D),card=S0.querySelector('.pl');
+  const b=parlay(D),card=S0.dataset.live&&S0.querySelector('.pl');
   if(b&&card){const L=b.legs.map(legP),T={FanDuel:mult(L,'FanDuel'),BetMGM:mult(L,'BetMGM'),DraftKings:mult(L,'DraftKings'),Robinhood:mult(L.map(l=>({R:l.Robinhood?l.Robinhood:0})),'R')};const o=nbaP(T),n=L.filter(l=>l.Robinhood).length;if(!T.Robinhood&&n)o.Robinhood.why=`${n} of ${L.length} legs priced`;
     (card.querySelector('.vd')||card.firstElementChild).after(strip({key:D.date+b.legs.map(nm).join(' + '),kind:'parlay',P:o,chance:b.q*100}))}
   const box=document.createElement('div');box.className='box';const seen=new Set(),L=pool(D).sort((x,y)=>(rhc(y.p.n,y.s,y.n)>0)-(rhc(x.p.n,x.s,x.n)>0)||y.ev-x.ev).filter(x=>!seen.has(x.p.id)&&seen.add(x.p.id)).slice(0,8);
