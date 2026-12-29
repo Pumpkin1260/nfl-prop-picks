@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -177,7 +177,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -206,7 +206,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -235,7 +235,7 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -264,7 +264,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -293,7 +293,7 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:22:12.419Z",
+   "locked": "2026-12-29T20:32:38.212Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -318,5 +318,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T20:22:27.956Z"
+ "updated": "2026-12-29T20:32:38.748Z"
 }
