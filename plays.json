@@ -1,6 +1,55 @@
 {
  "plays": [
   {
+   "id": "2026-12-28-parlay-1",
+   "kind": "parlay",
+   "date": "2026-12-28",
+   "locked": "2026-12-29T00:15:00.000Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 2.6992,
+   "q": 0.36,
+   "legs": [
+    {
+     "id": "4066328",
+     "p": "Jarrett Allen",
+     "t": "CLE",
+     "o": "BOS",
+     "s": "PTS",
+     "n": 10,
+     "od": -197,
+     "q": 0.657,
+     "g": "401910208",
+     "st": "pending"
+    },
+    {
+     "id": "4709138",
+     "p": "Brandin Podziemski",
+     "t": "GS",
+     "o": "PHX",
+     "s": "3PM",
+     "n": 2,
+     "od": -332,
+     "q": 0.761,
+     "g": "401910209",
+     "st": "pending"
+    },
+    {
+     "id": "4431671",
+     "p": "Jaden McDaniels",
+     "t": "MIN",
+     "o": "DEN",
+     "s": "REB",
+     "n": 5,
+     "od": -266,
+     "q": 0.72,
+     "g": "401910210",
+     "st": "pending"
+    }
+   ]
+  },
+  {
    "id": "2026-12-28-parlay",
    "kind": "parlay",
    "date": "2026-12-28",
