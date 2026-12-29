@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -147,11 +147,11 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.3125,
+   "d": 1.3021,
    "q": 0.774,
    "legs": [
     {
@@ -161,7 +161,7 @@
      "o": "OKC",
      "s": "PTS",
      "n": 15,
-     "od": -320,
+     "od": -331,
      "app": "DraftKings",
      "back": 4,
      "q": 0.774,
@@ -176,12 +176,12 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.25,
-   "q": 0.812,
+   "q": 0.805,
    "legs": [
     {
      "id": "4396909",
@@ -193,7 +193,7 @@
      "od": -400,
      "app": "Robinhood",
      "back": 4,
-     "q": 0.812,
+     "q": 0.805,
      "em": 30.7,
      "g": "401910213",
      "st": "pending"
@@ -205,12 +205,12 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
    "d": 1.1818,
-   "q": 0.845,
+   "q": 0.846,
    "legs": [
     {
      "id": "4065732",
@@ -222,7 +222,7 @@
      "od": -550,
      "app": "BetMGM",
      "back": 5,
-     "q": 0.845,
+     "q": 0.846,
      "em": 33.6,
      "g": "401910218",
      "st": "pending"
@@ -234,7 +234,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -261,32 +261,32 @@
   {
    "id": "2026-12-29-s5",
    "kind": "straight",
-   "app": "FanDuel",
+   "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:56:22.727Z",
+   "locked": "2026-12-29T23:06:56.955Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.2222,
-   "q": 0.812,
+   "d": 1.1689,
+   "q": 0.847,
    "legs": [
     {
-     "id": "2991230",
-     "p": "Fred VanVleet",
-     "t": "HOU",
-     "o": "LAL",
+     "id": "4397688",
+     "p": "Trey Murphy III",
+     "t": "BKN",
+     "o": "POR",
      "s": "PTS",
-     "n": 7,
-     "od": -450,
-     "app": "FanDuel",
+     "n": 10,
+     "od": -592,
+     "app": "DraftKings",
      "back": 4,
-     "q": 0.812,
-     "em": 29.3,
-     "g": "401910219",
+     "q": 0.847,
+     "em": 32.6,
+     "g": "401910217",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-29T22:56:23.371Z"
+ "updated": "2026-12-29T23:06:57.501Z"
 }
