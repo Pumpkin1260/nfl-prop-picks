@@ -1,0 +1,53 @@
+{
+ "plays": [
+  {
+   "id": "2026-12-28-parlay",
+   "kind": "parlay",
+   "date": "2026-12-28",
+   "locked": "2026-12-29T00:27:00.000Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 3.0122,
+   "q": 0.32,
+   "legs": [
+    {
+     "id": "4278104",
+     "p": "Michael Porter Jr.",
+     "t": "NO",
+     "o": "TOR",
+     "s": "PR",
+     "n": 20,
+     "od": -302,
+     "q": 0.742,
+     "g": "401910207",
+     "st": "pending"
+    },
+    {
+     "id": "4066757",
+     "p": "Sam Merrill",
+     "t": "CLE",
+     "o": "BOS",
+     "s": "AST",
+     "n": 2,
+     "od": -186,
+     "q": 0.643,
+     "g": "401910208",
+     "st": "pending"
+    },
+    {
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "GS",
+     "s": "REB",
+     "n": 3,
+     "od": -212,
+     "q": 0.671,
+     "g": "401910209",
+     "st": "pending"
+    }
+   ]
+  }
+ ]
+}
