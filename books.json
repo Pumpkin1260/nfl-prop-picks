@@ -2,7 +2,7 @@
  "days": {
   "2026-12-28": {
    "Robinhood": {
-    "at": "2026-12-29T03:37:27.652Z",
+    "at": "2026-12-29T03:38:35.530Z",
     "p": {
      "PTS": {
       "codywilliams": {
@@ -11,10 +11,12 @@
        "15": 8
       },
       "devinbooker": {
-       "45": 22
+       "35": 64,
+       "40": 27,
+       "45": 10
       },
-      "craigporter": {
-       "10": 11
+      "paytonpritchard": {
+       "30": 47
       },
       "treylyles": {
        "5": 84,
@@ -54,7 +56,7 @@
       "lameloball": {
        "15": 83,
        "20": 59,
-       "25": 36,
+       "25": 37,
        "30": 18
       },
       "jadenmcdaniels": {
@@ -83,59 +85,74 @@
        "35": 18
       },
       "cameronjohnson": {
-       "10": 67,
+       "10": 66,
        "20": 12
       },
       "guisantos": {
-       "10": 35,
-       "15": 8
+       "10": 28,
+       "15": 6
+      },
+      "brandonwilliams": {
+       "20": 71
       },
       "yaxellendeborg": {
-       "10": 81,
-       "15": 37,
-       "20": 11,
+       "10": 77,
+       "15": 30,
+       "20": 7,
        "25": 3
       },
       "charlesbassey": {
-       "10": 17
-      },
-      "willrichard": {
-       "15": 9
-      },
-      "brandinpodziemski": {
-       "20": 45
-      },
-      "donovanmitchell": {
-       "25": 24
-      },
-      "jaysontatum": {
-       "25": 7
-      },
-      "derrickwhite": {
-       "15": 7
-      },
-      "osoighodaro": {
-       "5": 68,
        "10": 16
       },
+      "willrichard": {
+       "10": 8,
+       "15": 8
+      },
+      "brandinpodziemski": {
+       "20": 37,
+       "25": 9
+      },
+      "paulgeorge": {
+       "25": 11
+      },
+      "jordanwalsh": {
+       "10": 6
+      },
+      "derrickwhite": {
+       "15": 6
+      },
+      "baylorscheierman": {
+       "10": 18
+      },
+      "ryandunn": {
+       "15": 15
+      },
+      "osoighodaro": {
+       "10": 15
+      },
       "milesbridges": {
-       "20": 93
+       "25": 46
       },
       "khamanmaluach": {
-       "5": 48
+       "5": 30,
+       "10": 4,
+       "15": 3
+      },
+      "jordangoodwin": {
+       "5": 38,
+       "10": 8,
+       "15": 3
+      },
+      "dejountemurray": {
+       "20": 41
       },
       "collingillespie": {
-       "15": 3
+       "10": 11
       }
      },
      "REB": {
-      "mitchellrobinson": {
-       "10": 3,
-       "12": 15
-      },
       "craigporter": {
-       "6": 67,
-       "8": 61
+       "8": 59
       },
       "treylyles": {
        "4": 83,
@@ -145,7 +162,7 @@
       "derrickjones": {
        "2": 93,
        "4": 66,
-       "6": 35,
+       "6": 34,
        "8": 13
       },
       "nikolajokic": {
@@ -159,7 +176,7 @@
       "krisdunn": {
        "2": 83,
        "4": 44,
-       "6": 15,
+       "6": 14,
        "8": 4
       },
       "julianstrawther": {
@@ -169,6 +186,7 @@
       },
       "dontedivincenzo": {
        "2": 80,
+       "4": 36,
        "6": 11
       },
       "rudygobert": {
@@ -210,54 +228,41 @@
       "christianbraun": {
        "2": 92,
        "4": 63,
-       "6": 29
+       "6": 29,
+       "8": 8
       },
       "charlesbassey": {
-       "10": 53,
-       "12": 23,
-       "14": 9
-      },
-      "brandinpodziemski": {
-       "4": 7,
-       "6": 3
+       "14": 14
       },
       "osoighodaro": {
-       "2": 84,
-       "4": 40
+       "2": 83,
+       "8": 5
+      },
+      "khamanmaluach": {
+       "8": 42,
+       "10": 12
       },
       "dejountemurray": {
        "8": 3
       },
-      "devinbooker": {
-       "2": 97
-      },
       "peytonwatson": {
-       "8": 3
+       "6": 45,
+       "8": 16
       },
-      "jamesharden": {
-       "8": 3
-      },
-      "evanmobley": {
-       "8": 97,
-       "12": 3
-      },
-      "donovanmitchell": {
-       "8": 3
-      },
-      "paytonpritchard": {
-       "6": 3
+      "mitchellrobinson": {
+       "8": 24,
+       "10": 19
       },
       "jordanwalsh": {
-       "6": 3,
-       "8": 4
+       "8": 41
       },
       "baylorscheierman": {
-       "6": 3
+       "8": 29
       }
      },
      "AST": {
-      "jaysontatum": {
-       "12": 19
+      "craigporter": {
+       "6": 49
       },
       "krisdunn": {
        "2": 83,
@@ -280,10 +285,10 @@
        "6": 90,
        "8": 71,
        "10": 48,
-       "12": 27,
+       "12": 26,
        "14": 11
       },
-      "baylorscheierman": {
+      "khamanmaluach": {
        "6": 3
       },
       "willrichard": {
@@ -299,7 +304,7 @@
        "6": 72,
        "8": 45,
        "10": 20,
-       "12": 9
+       "12": 10
       },
       "jadenmcdaniels": {
        "2": 87,
@@ -308,7 +313,7 @@
       },
       "ayodosunmu": {
        "2": 91,
-       "4": 60,
+       "4": 61,
        "6": 26,
        "8": 9
       },
@@ -326,46 +331,24 @@
       "christianbraun": {
        "6": 6
       },
-      "guisantos": {
-       "6": 7
-      },
       "yaxellendeborg": {
-       "4": 18
+       "2": 66
       },
-      "jamesharden": {
-       "10": 5
-      },
-      "donovanmitchell": {
+      "brandinpodziemski": {
+       "6": 3,
        "8": 3
-      },
-      "sammerrill": {
-       "6": 3
-      },
-      "paulgeorge": {
-       "8": 3
-      },
-      "neemiasqueta": {
-       "4": 52
-      },
-      "milesbridges": {
-       "4": 19,
-       "6": 6
-      },
-      "jordangoodwin": {
-       "4": 19
       },
       "devinbooker": {
-       "6": 20
+       "6": 36,
+       "8": 6
       },
       "collingillespie": {
-       "4": 51,
        "6": 12
       }
      },
      "3PM": {
       "willrichard": {
-       "1": 12,
-       "5": 14
+       "5": 16
       },
       "jamalmurray": {
        "1": 95,
@@ -383,8 +366,9 @@
        "5": 3
       },
       "treylyles": {
-       "1": 79,
+       "1": 80,
        "2": 46,
+       "3": 23,
        "4": 11,
        "5": 5
       },
@@ -401,28 +385,28 @@
        "3": 47
       },
       "samhauser": {
-       "4": 4,
-       "5": 4
+       "4": 22
       },
       "jordanwalsh": {
-       "4": 3
+       "3": 3
       },
       "lameloball": {
        "4": 47,
-       "5": 30
+       "5": 30,
+       "6": 16
       },
       "jadenmcdaniels": {
-       "1": 76,
-       "2": 44,
+       "1": 78,
+       "2": 46,
        "3": 22,
        "4": 9,
        "5": 4
       },
       "ayodosunmu": {
        "1": 86,
-       "2": 58,
-       "3": 33,
-       "4": 16,
+       "2": 60,
+       "3": 34,
+       "4": 18,
        "5": 8
       },
       "nikolajokic": {
@@ -447,52 +431,39 @@
        "5": 3
       },
       "guisantos": {
-       "1": 32,
-       "2": 8
+       "1": 30,
+       "2": 6
       },
       "brandonwilliams": {
-       "2": 39
+       "2": 36
       },
       "yaxellendeborg": {
-       "2": 31
-      },
-      "brandinpodziemski": {
-       "4": 44,
-       "5": 16
-      },
-      "jamesharden": {
-       "4": 8
-      },
-      "evanmobley": {
-       "3": 64
-      },
-      "paulgeorge": {
-       "5": 7
-      },
-      "jaysontatum": {
+       "2": 28,
        "3": 7
       },
-      "derrickwhite": {
-       "3": 6
+      "brandinpodziemski": {
+       "4": 41,
+       "5": 14
       },
-      "baylorscheierman": {
-       "3": 3
+      "peytonwatson": {
+       "4": 56
+      },
+      "jamesharden": {
+       "4": 42
+      },
+      "evanmobley": {
+       "3": 55
       },
       "milesbridges": {
-       "2": 38,
-       "3": 12
-      },
-      "jordangoodwin": {
-       "1": 56,
-       "2": 24,
-       "4": 4
+       "2": 31,
+       "3": 9
       },
       "dejountemurray": {
-       "4": 9
+       "4": 24
       },
       "collingillespie": {
-       "1": 57,
-       "2": 26
+       "2": 25,
+       "3": 10
       }
      }
     }
