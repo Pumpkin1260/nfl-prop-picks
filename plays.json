@@ -118,12 +118,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.837,
-   "q": 0.547,
+   "d": 1.8348,
+   "q": 0.548,
    "legs": [
     {
      "id": "4431736",
@@ -147,7 +147,7 @@
      "o": "CHA",
      "s": "PA",
      "n": 10,
-     "od": -448,
+     "od": -451,
      "app": "DraftKings",
      "back": 4,
      "q": 0.816,
@@ -177,7 +177,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -206,7 +206,7 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -235,7 +235,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -264,7 +264,7 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -293,11 +293,11 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T19:41:19.320Z",
+   "locked": "2026-12-29T19:51:33.007Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.2232,
+   "d": 1.2217,
    "q": 0.816,
    "legs": [
     {
@@ -307,7 +307,7 @@
      "o": "CHA",
      "s": "PA",
      "n": 10,
-     "od": -448,
+     "od": -451,
      "app": "DraftKings",
      "back": 4,
      "q": 0.816,
@@ -318,5 +318,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T19:41:19.804Z"
+ "updated": "2026-12-29T19:51:33.491Z"
 }
