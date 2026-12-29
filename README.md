@@ -6,3 +6,5 @@
 
 **When rebuilding a page, keep its last script tag**, or the comparison disappears:
 `<script src="apps.js"></script>` (NFL) and `<script src="../apps.js"></script>` (NBA).
+- `nba/engine.js`: NBA data loading and prediction model, used by the page and by the job below.
+- `nba/bot.mjs` with `.github/workflows/nba.yml`: saves each day's NBA plays before the first tip-off, grades them, and pulls FanDuel and BetMGM prices when the `SGO_KEY` secret exists. It writes `plays.json` and `books.json` to the `nba-data` branch. Don't edit or delete that branch: it is the results history.
