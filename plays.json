@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
+   "locked": "2026-12-29T21:33:51.448Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -147,12 +147,12 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
+   "locked": "2026-12-29T21:33:51.448Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.1905,
-   "q": 0.845,
+   "q": 0.844,
    "legs": [
     {
      "id": "4065732",
@@ -164,7 +164,7 @@
      "od": -525,
      "app": "BetMGM",
      "back": 5,
-     "q": 0.845,
+     "q": 0.844,
      "em": 33.6,
      "g": "401910218",
      "st": "pending"
@@ -176,12 +176,12 @@
    "kind": "straight",
    "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
+   "locked": "2026-12-29T21:33:51.448Z",
    "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
+   "call": "Skip",
+   "u": 0,
    "d": 1.25,
-   "q": 0.802,
+   "q": 0.8,
    "legs": [
     {
      "id": "4017837",
@@ -193,7 +193,7 @@
      "od": -400,
      "app": "FanDuel",
      "back": 5,
-     "q": 0.802,
+     "q": 0.8,
      "em": 27.8,
      "g": "401910213",
      "st": "pending"
@@ -205,36 +205,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.2924,
-   "q": 0.77,
-   "legs": [
-    {
-     "id": "4395725",
-     "p": "Tyler Herro",
-     "t": "MIL",
-     "o": "OKC",
-     "s": "PTS",
-     "n": 15,
-     "od": -342,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.77,
-     "em": 32.5,
-     "g": "401910216",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-29-s4",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
+   "locked": "2026-12-29T21:33:51.448Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -259,34 +230,63 @@
    ]
   },
   {
-   "id": "2026-12-29-s5",
+   "id": "2026-12-29-s4",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T21:23:42.507Z",
+   "locked": "2026-12-29T21:33:51.448Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.1704,
-   "q": 0.846,
+   "d": 1.1587,
+   "q": 0.857,
    "legs": [
     {
-     "id": "4397688",
-     "p": "Trey Murphy III",
-     "t": "BKN",
-     "o": "POR",
-     "s": "PTS",
-     "n": 10,
-     "od": -587,
+     "id": "4395725",
+     "p": "Tyler Herro",
+     "t": "MIL",
+     "o": "OKC",
+     "s": "PRA",
+     "n": 20,
+     "od": -630,
      "app": "DraftKings",
-     "back": 4,
-     "q": 0.846,
-     "em": 32.6,
-     "g": "401910217",
+     "back": 5,
+     "q": 0.857,
+     "em": 32.5,
+     "g": "401910216",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-29-s5",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-29",
+   "locked": "2026-12-29T21:33:51.448Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1905,
+   "q": 0.833,
+   "legs": [
+    {
+     "id": "3064440",
+     "p": "Zach LaVine",
+     "t": "SAC",
+     "o": "PHI",
+     "s": "REB",
+     "n": 2,
+     "od": -525,
+     "app": "Robinhood",
+     "back": 5,
+     "q": 0.833,
+     "em": 31.3,
+     "g": "401910218",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-29T21:23:43.115Z"
+ "updated": "2026-12-29T21:33:51.997Z"
 }
