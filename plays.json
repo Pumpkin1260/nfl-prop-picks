@@ -118,7 +118,7 @@
    "kind": "parlay",
    "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -147,7 +147,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -176,7 +176,7 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -205,12 +205,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.1786,
-   "q": 0.843,
+   "d": 1.1721,
+   "q": 0.844,
    "legs": [
     {
      "id": "4702382",
@@ -219,10 +219,10 @@
      "o": "CHA",
      "s": "PTS",
      "n": 8,
-     "od": -560,
+     "od": -581,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.843,
+     "q": 0.844,
      "em": 32,
      "g": "401910212",
      "st": "pending"
@@ -234,7 +234,7 @@
    "kind": "straight",
    "app": "FanDuel",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -263,7 +263,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T22:25:15.583Z",
+   "locked": "2026-12-29T22:35:32.142Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -288,5 +288,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T22:25:16.086Z"
+ "updated": "2026-12-29T22:35:32.657Z"
 }
