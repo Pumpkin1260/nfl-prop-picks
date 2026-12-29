@@ -118,12 +118,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8447,
-   "q": 0.553,
+   "d": 1.8566,
+   "q": 0.551,
    "legs": [
     {
      "id": "4431736",
@@ -147,10 +147,10 @@
      "o": "LAL",
      "s": "PTS",
      "n": 6,
-     "od": -445,
+     "od": -430,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.823,
+     "q": 0.821,
      "em": 24.8,
      "g": "401910219",
      "st": "pending"
@@ -177,7 +177,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -206,12 +206,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.2247,
-   "q": 0.823,
+   "d": 1.2326,
+   "q": 0.821,
    "legs": [
     {
      "id": "4433192",
@@ -220,10 +220,10 @@
      "o": "LAL",
      "s": "PTS",
      "n": 6,
-     "od": -445,
+     "od": -430,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.823,
+     "q": 0.821,
      "em": 24.8,
      "g": "401910219",
      "st": "pending"
@@ -235,7 +235,7 @@
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -264,7 +264,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -293,7 +293,7 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:32:38.212Z",
+   "locked": "2026-12-29T20:42:46.500Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -318,5 +318,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T20:32:38.748Z"
+ "updated": "2026-12-29T20:42:47.121Z"
 }
