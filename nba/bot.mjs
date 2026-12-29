@@ -22,7 +22,7 @@ async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);
   const b=E.parlay(D);if(b)L.push({id:date+'-parlay',kind:'parlay',app:b.app,date,locked,status:'pending',call:b.ev>=1?'Bet':'Skip',u:b.ev>=1?.5:0,d:+b.d.toFixed(4),q:+b.q.toFixed(3),legs:b.legs.map(leg)});
   E.straights(D).forEach((x,i)=>L.push({id:date+'-s'+(i+1),kind:'straight',app:x.app,date,locked,status:'pending',call:x.ev>=1?'Bet':'Skip',u:x.ev>=1?.5:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[leg(x)]}));
   // the first price given for each pick, kept even if the pick is swapped out later, so the tracker is fair
-  let nw=0;for(const p of L)for(const l of p.legs){const r={d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:p.kind==='parlay'?p.app:l.app||p.app,g:l.g,tip:games.find(g=>g.id===l.g).d,od:l.od,at:locked};if(!tk.rows.some(x=>x.d===r.d&&x.id===r.id&&x.s===r.s&&x.n===r.n&&x.app===r.app)){tk.rows.push(r);nw++}}console.log('tracking',nw,'new prices');
+  let nw=0;for(const p of L)for(const l of p.legs){const r={d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:p.kind==='parlay'?p.app:l.app||p.app,g:l.g,tip:games.find(g=>g.id===l.g).d,od:l.od,at:locked};if(r.app!=='DraftKings'&&D.books?.[r.app])r.at=D.books[r.app].at;if(!tk.rows.some(x=>x.d===r.d&&x.id===r.id&&x.s===r.s&&x.n===r.n&&x.app===r.app)){tk.rows.push(r);nw++}}console.log('tracking',nw,'new prices');
   if(left>5)return console.log('too early to save plays');
   if(L.length)store.plays=[...store.plays.filter(p=>p.date!==date),...L];console.log('saved',L.length,'plays for',date)}
 
