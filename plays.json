@@ -118,12 +118,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
+   "locked": "2026-12-29T20:11:52.478Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.838,
-   "q": 0.553,
+   "d": 1.844,
+   "q": 0.552,
    "legs": [
     {
      "id": "4431736",
@@ -147,10 +147,10 @@
      "o": "LAL",
      "s": "PTS",
      "n": 6,
-     "od": -454,
+     "od": -446,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.825,
+     "q": 0.824,
      "em": 24.8,
      "g": "401910219",
      "st": "pending"
@@ -177,7 +177,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
+   "locked": "2026-12-29T20:11:52.478Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -204,43 +204,14 @@
   {
    "id": "2026-12-29-s2",
    "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1905,
-   "q": 0.846,
-   "legs": [
-    {
-     "id": "4397688",
-     "p": "Trey Murphy III",
-     "t": "BKN",
-     "o": "POR",
-     "s": "PTS",
-     "n": 10,
-     "od": -525,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.846,
-     "em": 32.6,
-     "g": "401910217",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-29-s3",
-   "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
+   "locked": "2026-12-29T20:11:52.478Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.2203,
-   "q": 0.825,
+   "d": 1.2242,
+   "q": 0.824,
    "legs": [
     {
      "id": "4433192",
@@ -249,10 +220,10 @@
      "o": "LAL",
      "s": "PTS",
      "n": 6,
-     "od": -454,
+     "od": -446,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.825,
+     "q": 0.824,
      "em": 24.8,
      "g": "401910219",
      "st": "pending"
@@ -260,11 +231,11 @@
    ]
   },
   {
-   "id": "2026-12-29-s4",
+   "id": "2026-12-29-s3",
    "kind": "straight",
    "app": "BetMGM",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
+   "locked": "2026-12-29T20:11:52.478Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -289,11 +260,11 @@
    ]
   },
   {
-   "id": "2026-12-29-s5",
+   "id": "2026-12-29-s4",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-29",
-   "locked": "2026-12-29T20:01:44.327Z",
+   "locked": "2026-12-29T20:11:52.478Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
@@ -316,7 +287,36 @@
      "st": "pending"
     }
    ]
+  },
+  {
+   "id": "2026-12-29-s5",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-29",
+   "locked": "2026-12-29T20:11:52.478Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1629,
+   "q": 0.856,
+   "legs": [
+    {
+     "id": "4684740",
+     "p": "Amen Thompson",
+     "t": "HOU",
+     "o": "LAL",
+     "s": "REB",
+     "n": 4,
+     "od": -614,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.856,
+     "em": 31.5,
+     "g": "401910219",
+     "st": "pending"
+    }
+   ]
   }
  ],
- "updated": "2026-12-29T20:01:44.846Z"
+ "updated": "2026-12-29T20:11:52.962Z"
 }
