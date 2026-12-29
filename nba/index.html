@@ -154,4 +154,4 @@ document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t){if(t=
 take(EMB);try{localStorage.removeItem('nba-days');localStorage.removeItem('nba-slate');['nba-v'+2].forEach(k=>localStorage.removeItem(k));take(JSON.parse(localStorage.getItem('nba-v3')||'null'))}catch(e){}
 {const k=Object.keys(BD).sort().find(k=>BD[k].some(g=>new Date(g.d)>new Date()));if(k)D=C[k]=mk(k,BD[k],INJ,DEF)}
 tab('parlay');draw();update();
-</script></body></html>
+</script><script src="../apps.js"></script></body></html>
