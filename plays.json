@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
+   "locked": "2026-12-30T23:03:36.377Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8511,
-   "q": 0.557,
+   "d": 1.8381,
+   "q": 0.565,
    "legs": [
     {
      "id": "3914044",
@@ -318,27 +318,27 @@
      "o": "UTAH",
      "s": "PTS",
      "n": 6,
-     "od": -364,
+     "od": -370,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.811,
+     "q": 0.812,
      "em": 28.8,
      "g": "401910224",
      "st": "pending"
     },
     {
-     "id": "4278585",
-     "p": "Collin Gillespie",
-     "t": "PHX",
-     "o": "PHI",
-     "s": "PA",
+     "id": "3157465",
+     "p": "Duncan Robinson",
+     "t": "DET",
+     "o": "NO",
+     "s": "PTS",
      "n": 10,
-     "od": -376,
+     "od": -379,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.79,
-     "em": 25.9,
-     "g": "401910223",
+     "q": 0.8,
+     "em": 30.2,
+     "g": "401910220",
      "st": "pending"
     },
     {
@@ -348,7 +348,7 @@
      "o": "NO",
      "s": "PTS",
      "n": 6,
-     "od": -680,
+     "od": -690,
      "app": "DraftKings",
      "back": 4,
      "q": 0.87,
@@ -363,12 +363,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
+   "locked": "2026-12-30T23:03:36.377Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.2747,
-   "q": 0.811,
+   "d": 1.2703,
+   "q": 0.812,
    "legs": [
     {
      "id": "3914044",
@@ -377,10 +377,10 @@
      "o": "UTAH",
      "s": "PTS",
      "n": 6,
-     "od": -364,
+     "od": -370,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.811,
+     "q": 0.812,
      "em": 28.8,
      "g": "401910224",
      "st": "pending"
@@ -392,7 +392,65 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
+   "locked": "2026-12-30T23:03:36.377Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2639,
+   "q": 0.8,
+   "legs": [
+    {
+     "id": "3157465",
+     "p": "Duncan Robinson",
+     "t": "DET",
+     "o": "NO",
+     "s": "PTS",
+     "n": 10,
+     "od": -379,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.8,
+     "em": 30.2,
+     "g": "401910220",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s3",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T23:03:36.377Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1764,
+   "q": 0.858,
+   "legs": [
+    {
+     "id": "4278067",
+     "p": "Nic Claxton",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PTS",
+     "n": 5,
+     "od": -567,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.858,
+     "em": 24.1,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T23:03:36.377Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -417,40 +475,11 @@
    ]
   },
   {
-   "id": "2026-12-30-s3",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.2532,
-   "q": 0.8,
-   "legs": [
-    {
-     "id": "3157465",
-     "p": "Duncan Robinson",
-     "t": "DET",
-     "o": "NO",
-     "s": "PTS",
-     "n": 10,
-     "od": -395,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.8,
-     "em": 30.2,
-     "g": "401910220",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s4",
+   "id": "2026-12-30-s5",
    "kind": "straight",
    "app": "FanDuel",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
+   "locked": "2026-12-30T23:03:36.377Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -473,36 +502,7 @@
      "st": "pending"
     }
    ]
-  },
-  {
-   "id": "2026-12-30-s5",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:53:24.742Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.2667,
-   "q": 0.789,
-   "legs": [
-    {
-     "id": "3078576",
-     "p": "Derrick White",
-     "t": "BOS",
-     "o": "CHI",
-     "s": "PTS",
-     "n": 10,
-     "od": -375,
-     "app": "DraftKings",
-     "back": 5,
-     "q": 0.789,
-     "em": 30.9,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
   }
  ],
- "updated": "2026-12-30T22:53:25.104Z"
+ "updated": "2026-12-30T23:03:36.832Z"
 }
