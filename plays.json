@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
+   "locked": "2026-12-30T22:12:38.795Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8614,
-   "q": 0.566,
+   "d": 1.8363,
+   "q": 0.562,
    "legs": [
     {
      "id": "3914044",
@@ -321,24 +321,9 @@
      "od": -364,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.813,
+     "q": 0.814,
      "em": 28.8,
      "g": "401910224",
-     "st": "pending"
-    },
-    {
-     "id": "4066372",
-     "p": "Kevin Huerter",
-     "t": "DET",
-     "o": "NO",
-     "s": "PA",
-     "n": 10,
-     "od": -422,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.818,
-     "em": 28.3,
-     "g": "401910220",
      "st": "pending"
     },
     {
@@ -355,6 +340,21 @@
      "em": 28.7,
      "g": "401910222",
      "st": "pending"
+    },
+    {
+     "id": "3157465",
+     "p": "Duncan Robinson",
+     "t": "DET",
+     "o": "NO",
+     "s": "PTS",
+     "n": 10,
+     "od": -454,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.811,
+     "em": 30.2,
+     "g": "401910220",
+     "st": "pending"
     }
    ]
   },
@@ -363,12 +363,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
+   "locked": "2026-12-30T22:12:38.795Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.2747,
-   "q": 0.813,
+   "q": 0.814,
    "legs": [
     {
      "id": "3914044",
@@ -380,7 +380,7 @@
      "od": -364,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.813,
+     "q": 0.814,
      "em": 28.8,
      "g": "401910224",
      "st": "pending"
@@ -392,24 +392,24 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
+   "locked": "2026-12-30T22:12:38.795Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.237,
-   "q": 0.818,
+   "d": 1.2577,
+   "q": 0.8,
    "legs": [
     {
      "id": "4066372",
      "p": "Kevin Huerter",
      "t": "DET",
      "o": "NO",
-     "s": "PA",
+     "s": "PR",
      "n": 10,
-     "od": -422,
+     "od": -388,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.818,
+     "q": 0.8,
      "em": 28.3,
      "g": "401910220",
      "st": "pending"
@@ -419,38 +419,9 @@
   {
    "id": "2026-12-30-s3",
    "kind": "straight",
-   "app": "FanDuel",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.2941,
-   "q": 0.779,
-   "legs": [
-    {
-     "id": "4278585",
-     "p": "Collin Gillespie",
-     "t": "PHX",
-     "o": "PHI",
-     "s": "PRA",
-     "n": 13,
-     "od": -340,
-     "app": "FanDuel",
-     "back": 4,
-     "q": 0.779,
-     "em": 25.9,
-     "g": "401910223",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s4",
-   "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
+   "locked": "2026-12-30T22:12:38.795Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -475,34 +446,63 @@
    ]
   },
   {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T22:12:38.795Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2625,
+   "q": 0.792,
+   "legs": [
+    {
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "PHI",
+     "s": "PA",
+     "n": 10,
+     "od": -381,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.792,
+     "em": 25.9,
+     "g": "401910223",
+     "st": "pending"
+    }
+   ]
+  },
+  {
    "id": "2026-12-30-s5",
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:02:24.464Z",
+   "locked": "2026-12-30T22:12:38.795Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.25,
-   "q": 0.798,
+   "d": 1.1764,
+   "q": 0.847,
    "legs": [
     {
-     "id": "4437244",
-     "p": "Jalen Green",
-     "t": "NO",
-     "o": "DET",
-     "s": "3PM",
-     "n": 1,
-     "od": -400,
+     "id": "4277905",
+     "p": "Trae Young",
+     "t": "WSH",
+     "o": "TOR",
+     "s": "AST",
+     "n": 6,
+     "od": -567,
      "app": "Robinhood",
      "back": 4,
-     "q": 0.798,
-     "em": 29.5,
-     "g": "401910220",
+     "q": 0.847,
+     "em": 35.2,
+     "g": "401910221",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-30T22:02:24.841Z"
+ "updated": "2026-12-30T22:12:39.142Z"
 }
