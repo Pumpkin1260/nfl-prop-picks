@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
+   "locked": "2026-12-30T19:28:49.196Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8345,
-   "q": 0.56,
+   "d": 1.8539,
+   "q": 0.57,
    "legs": [
     {
      "id": "3914044",
@@ -327,6 +327,21 @@
      "st": "pending"
     },
     {
+     "id": "2595516",
+     "p": "Norman Powell",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PA",
+     "n": 15,
+     "od": -437,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.828,
+     "em": 28.5,
+     "g": "401910222",
+     "st": "pending"
+    },
+    {
      "id": "4066372",
      "p": "Kevin Huerter",
      "t": "DET",
@@ -340,21 +355,6 @@
      "em": 28.3,
      "g": "401910220",
      "st": "pending"
-    },
-    {
-     "id": "3157465",
-     "p": "Duncan Robinson",
-     "t": "DET",
-     "o": "NO",
-     "s": "PTS",
-     "n": 10,
-     "od": -463,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.812,
-     "em": 30.2,
-     "g": "401910220",
-     "st": "pending"
     }
    ]
   },
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
+   "locked": "2026-12-30T19:28:49.196Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,7 +392,36 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
+   "locked": "2026-12-30T19:28:49.196Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2288,
+   "q": 0.828,
+   "legs": [
+    {
+     "id": "2595516",
+     "p": "Norman Powell",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PA",
+     "n": 15,
+     "od": -437,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.828,
+     "em": 28.5,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s3",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:28:49.196Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -417,58 +446,29 @@
    ]
   },
   {
-   "id": "2026-12-30-s3",
-   "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1629,
-   "q": 0.868,
-   "legs": [
-    {
-     "id": "4278067",
-     "p": "Nic Claxton",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PTS",
-     "n": 5,
-     "od": -614,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.868,
-     "em": 24.1,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2026-12-30-s4",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
+   "locked": "2026-12-30T19:28:49.196Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.2049,
-   "q": 0.83,
+   "d": 1.1825,
+   "q": 0.847,
    "legs": [
     {
-     "id": "2595516",
-     "p": "Norman Powell",
+     "id": "4871145",
+     "p": "Josh Giddey",
      "t": "CHI",
      "o": "BOS",
-     "s": "PA",
-     "n": 15,
-     "od": -488,
+     "s": "PTS",
+     "n": 6,
+     "od": -548,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.83,
-     "em": 28.5,
+     "q": 0.847,
+     "em": 28.7,
      "g": "401910222",
      "st": "pending"
     }
@@ -479,30 +479,30 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T19:18:39.088Z",
+   "locked": "2026-12-30T19:28:49.196Z",
    "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1672,
-   "q": 0.857,
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2688,
+   "q": 0.788,
    "legs": [
     {
-     "id": "4871145",
-     "p": "Josh Giddey",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "REB",
-     "n": 4,
-     "od": -598,
+     "id": "3078576",
+     "p": "Derrick White",
+     "t": "BOS",
+     "o": "CHI",
+     "s": "PTS",
+     "n": 10,
+     "od": -372,
      "app": "DraftKings",
-     "back": 4,
-     "q": 0.857,
-     "em": 28.7,
+     "back": 5,
+     "q": 0.788,
+     "em": 30.9,
      "g": "401910222",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-30T19:18:39.489Z"
+ "updated": "2026-12-30T19:28:49.594Z"
 }
