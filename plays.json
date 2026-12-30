@@ -298,7 +298,211 @@
      "v": 4
     }
    ]
+  },
+  {
+   "id": "2026-12-30-parlay",
+   "kind": "parlay",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.8513,
+   "q": 0.555,
+   "legs": [
+    {
+     "id": "3914044",
+     "p": "Landry Shamet",
+     "t": "NY",
+     "o": "UTAH",
+     "s": "PTS",
+     "n": 6,
+     "od": -366,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.808,
+     "em": 28.8,
+     "g": "401910224",
+     "st": "pending"
+    },
+    {
+     "id": "4871145",
+     "p": "Josh Giddey",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "REB",
+     "n": 4,
+     "od": -598,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.857,
+     "em": 28.7,
+     "g": "401910222",
+     "st": "pending"
+    },
+    {
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "PHI",
+     "s": "PA",
+     "n": 10,
+     "od": -407,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.802,
+     "em": 25.9,
+     "g": "401910223",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s1",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1764,
+   "q": 0.877,
+   "legs": [
+    {
+     "id": "3914044",
+     "p": "Landry Shamet",
+     "t": "NY",
+     "o": "UTAH",
+     "s": "PTS",
+     "n": 5,
+     "od": -567,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.877,
+     "em": 28.8,
+     "g": "401910224",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s2",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2732,
+   "q": 0.799,
+   "legs": [
+    {
+     "id": "4066372",
+     "p": "Kevin Huerter",
+     "t": "DET",
+     "o": "NO",
+     "s": "PR",
+     "n": 10,
+     "od": -366,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.799,
+     "em": 28.3,
+     "g": "401910220",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s3",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1629,
+   "q": 0.868,
+   "legs": [
+    {
+     "id": "4278067",
+     "p": "Nic Claxton",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PTS",
+     "n": 5,
+     "od": -614,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.868,
+     "em": 24.1,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2049,
+   "q": 0.83,
+   "legs": [
+    {
+     "id": "2595516",
+     "p": "Norman Powell",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PA",
+     "n": 15,
+     "od": -488,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.83,
+     "em": 28.5,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s5",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T19:08:29.305Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1672,
+   "q": 0.857,
+   "legs": [
+    {
+     "id": "4871145",
+     "p": "Josh Giddey",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "REB",
+     "n": 4,
+     "od": -598,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.857,
+     "em": 28.7,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
   }
  ],
- "updated": "2026-12-30T05:37:08.503Z"
+ "updated": "2026-12-30T19:08:29.675Z"
 }
