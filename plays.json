@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
+   "locked": "2026-12-30T22:22:46.836Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8363,
-   "q": 0.562,
+   "d": 1.8511,
+   "q": 0.559,
    "legs": [
     {
      "id": "3914044",
@@ -327,32 +327,32 @@
      "st": "pending"
     },
     {
-     "id": "4871145",
-     "p": "Josh Giddey",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PTS",
-     "n": 6,
-     "od": -554,
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "PHI",
+     "s": "PA",
+     "n": 10,
+     "od": -376,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.851,
-     "em": 28.7,
-     "g": "401910222",
+     "q": 0.792,
+     "em": 25.9,
+     "g": "401910223",
      "st": "pending"
     },
     {
-     "id": "3157465",
-     "p": "Duncan Robinson",
+     "id": "4066372",
+     "p": "Kevin Huerter",
      "t": "DET",
      "o": "NO",
      "s": "PTS",
-     "n": 10,
-     "od": -454,
+     "n": 6,
+     "od": -680,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.811,
-     "em": 30.2,
+     "q": 0.867,
+     "em": 28.3,
      "g": "401910220",
      "st": "pending"
     }
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
+   "locked": "2026-12-30T22:22:46.836Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,36 +392,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.2577,
-   "q": 0.8,
-   "legs": [
-    {
-     "id": "4066372",
-     "p": "Kevin Huerter",
-     "t": "DET",
-     "o": "NO",
-     "s": "PR",
-     "n": 10,
-     "od": -388,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.8,
-     "em": 28.3,
-     "g": "401910220",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s3",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
+   "locked": "2026-12-30T22:22:46.836Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -446,15 +417,15 @@
    ]
   },
   {
-   "id": "2026-12-30-s4",
+   "id": "2026-12-30-s3",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
+   "locked": "2026-12-30T22:22:46.836Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.2625,
+   "d": 1.266,
    "q": 0.792,
    "legs": [
     {
@@ -464,7 +435,7 @@
      "o": "PHI",
      "s": "PA",
      "n": 10,
-     "od": -381,
+     "od": -376,
      "app": "DraftKings",
      "back": 4,
      "q": 0.792,
@@ -475,34 +446,63 @@
    ]
   },
   {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T22:22:46.836Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2625,
+   "q": 0.789,
+   "legs": [
+    {
+     "id": "3078576",
+     "p": "Derrick White",
+     "t": "BOS",
+     "o": "CHI",
+     "s": "PTS",
+     "n": 10,
+     "od": -381,
+     "app": "DraftKings",
+     "back": 5,
+     "q": 0.789,
+     "em": 30.9,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
    "id": "2026-12-30-s5",
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:12:38.795Z",
+   "locked": "2026-12-30T22:22:46.836Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.1764,
-   "q": 0.847,
+   "d": 1.1629,
+   "q": 0.853,
    "legs": [
     {
-     "id": "4277905",
-     "p": "Trae Young",
+     "id": "5142718",
+     "p": "AJ Dybantsa",
      "t": "WSH",
      "o": "TOR",
      "s": "AST",
-     "n": 6,
-     "od": -567,
+     "n": 2,
+     "od": -614,
      "app": "Robinhood",
      "back": 4,
-     "q": 0.847,
-     "em": 35.2,
+     "q": 0.853,
+     "em": 35.7,
      "g": "401910221",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-30T22:12:39.142Z"
+ "updated": "2026-12-30T22:22:47.200Z"
 }
