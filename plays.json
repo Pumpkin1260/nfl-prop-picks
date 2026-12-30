@@ -304,7 +304,7 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
+   "locked": "2026-12-30T21:00:35.465Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
+   "locked": "2026-12-30T21:00:35.465Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,7 +392,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
+   "locked": "2026-12-30T21:00:35.465Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -421,7 +421,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
+   "locked": "2026-12-30T21:00:35.465Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -448,38 +448,9 @@
   {
    "id": "2026-12-30-s4",
    "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1764,
-   "q": 0.86,
-   "legs": [
-    {
-     "id": "4278067",
-     "p": "Nic Claxton",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PTS",
-     "n": 5,
-     "od": -567,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.86,
-     "em": 24.1,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s5",
-   "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:50:17.869Z",
+   "locked": "2026-12-30T21:00:35.465Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -502,7 +473,36 @@
      "st": "pending"
     }
    ]
+  },
+  {
+   "id": "2026-12-30-s5",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T21:00:35.465Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2625,
+   "q": 0.789,
+   "legs": [
+    {
+     "id": "3078576",
+     "p": "Derrick White",
+     "t": "BOS",
+     "o": "CHI",
+     "s": "PTS",
+     "n": 10,
+     "od": -381,
+     "app": "DraftKings",
+     "back": 5,
+     "q": 0.789,
+     "em": 30.9,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
   }
  ],
- "updated": "2026-12-30T20:50:18.314Z"
+ "updated": "2026-12-30T21:00:35.881Z"
 }
