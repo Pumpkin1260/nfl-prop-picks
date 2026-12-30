@@ -1,6 +1,10 @@
 name: DraftKings ladder
 on:
   workflow_dispatch:
+    inputs:
+      legs: {description: 'Exact number of legs (blank for the ladder)', default: ''}
+      low: {description: Lowest decimal price, default: '5.6'}
+      high: {description: Highest decimal price, default: '6.5'}
 permissions:
   contents: read
 jobs:
@@ -14,3 +18,7 @@ jobs:
           ref: nba-data
           path: data
       - run: node nba/ladder.mjs data
+        env:
+          LEGS: ${{ inputs.legs }}
+          LOW: ${{ inputs.low }}
+          HIGH: ${{ inputs.high }}
