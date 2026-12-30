@@ -304,11 +304,11 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
+   "locked": "2026-12-30T20:29:53.686Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8347,
+   "d": 1.8369,
    "q": 0.565,
    "legs": [
     {
@@ -348,10 +348,10 @@
      "o": "BOS",
      "s": "PTS",
      "n": 6,
-     "od": -531,
+     "od": -527,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.844,
+     "q": 0.843,
      "em": 28.7,
      "g": "401910222",
      "st": "pending"
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
+   "locked": "2026-12-30T20:29:53.686Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,7 +392,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
+   "locked": "2026-12-30T20:29:53.686Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -419,38 +419,9 @@
   {
    "id": "2026-12-30-s3",
    "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1905,
-   "q": 0.858,
-   "legs": [
-    {
-     "id": "4278067",
-     "p": "Nic Claxton",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PTS",
-     "n": 5,
-     "od": -525,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.858,
-     "em": 24.1,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s4",
-   "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
+   "locked": "2026-12-30T20:29:53.686Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -475,16 +446,45 @@
    ]
   },
   {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T20:29:53.686Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1764,
+   "q": 0.861,
+   "legs": [
+    {
+     "id": "4278067",
+     "p": "Nic Claxton",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PTS",
+     "n": 5,
+     "od": -567,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.861,
+     "em": 24.1,
+     "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
    "id": "2026-12-30-s5",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T20:19:44.563Z",
+   "locked": "2026-12-30T20:29:53.686Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.1883,
-   "q": 0.844,
+   "d": 1.1898,
+   "q": 0.843,
    "legs": [
     {
      "id": "4871145",
@@ -493,10 +493,10 @@
      "o": "BOS",
      "s": "PTS",
      "n": 6,
-     "od": -531,
+     "od": -527,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.844,
+     "q": 0.843,
      "em": 28.7,
      "g": "401910222",
      "st": "pending"
@@ -504,5 +504,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T20:19:44.988Z"
+ "updated": "2026-12-30T20:29:54.132Z"
 }
