@@ -304,7 +304,7 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
+   "locked": "2026-12-30T22:53:24.742Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -336,7 +336,7 @@
      "od": -376,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.791,
+     "q": 0.79,
      "em": 25.9,
      "g": "401910223",
      "st": "pending"
@@ -351,7 +351,7 @@
      "od": -680,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.868,
+     "q": 0.87,
      "em": 28.3,
      "g": "401910220",
      "st": "pending"
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
+   "locked": "2026-12-30T22:53:24.742Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,70 +392,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.2532,
-   "q": 0.803,
-   "legs": [
-    {
-     "id": "3157465",
-     "p": "Duncan Robinson",
-     "t": "DET",
-     "o": "NO",
-     "s": "PTS",
-     "n": 10,
-     "od": -395,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.803,
-     "em": 30.2,
-     "g": "401910220",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s3",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.266,
-   "q": 0.791,
-   "legs": [
-    {
-     "id": "4278585",
-     "p": "Collin Gillespie",
-     "t": "PHX",
-     "o": "PHI",
-     "s": "PA",
-     "n": 10,
-     "od": -376,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.791,
-     "em": 25.9,
-     "g": "401910223",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s4",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
+   "locked": "2026-12-30T22:53:24.742Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.1751,
-   "q": 0.852,
+   "q": 0.854,
    "legs": [
     {
      "id": "4871145",
@@ -467,9 +409,67 @@
      "od": -571,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.852,
+     "q": 0.854,
      "em": 28.7,
      "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s3",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T22:53:24.742Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2532,
+   "q": 0.8,
+   "legs": [
+    {
+     "id": "3157465",
+     "p": "Duncan Robinson",
+     "t": "DET",
+     "o": "NO",
+     "s": "PTS",
+     "n": 10,
+     "od": -395,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.8,
+     "em": 30.2,
+     "g": "401910220",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "FanDuel",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T22:53:24.742Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2941,
+   "q": 0.775,
+   "legs": [
+    {
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "PHI",
+     "s": "PRA",
+     "n": 13,
+     "od": -340,
+     "app": "FanDuel",
+     "back": 4,
+     "q": 0.775,
+     "em": 25.9,
+     "g": "401910223",
      "st": "pending"
     }
    ]
@@ -479,12 +479,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:43:11.096Z",
+   "locked": "2026-12-30T22:53:24.742Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
    "d": 1.2667,
-   "q": 0.788,
+   "q": 0.789,
    "legs": [
     {
      "id": "3078576",
@@ -496,7 +496,7 @@
      "od": -375,
      "app": "DraftKings",
      "back": 5,
-     "q": 0.788,
+     "q": 0.789,
      "em": 30.9,
      "g": "401910222",
      "st": "pending"
@@ -504,5 +504,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T22:43:11.492Z"
+ "updated": "2026-12-30T22:53:25.104Z"
 }
