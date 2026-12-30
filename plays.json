@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
+   "locked": "2026-12-30T22:33:02.965Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.8511,
-   "q": 0.559,
+   "q": 0.557,
    "legs": [
     {
      "id": "3914044",
@@ -321,7 +321,7 @@
      "od": -364,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.814,
+     "q": 0.811,
      "em": 28.8,
      "g": "401910224",
      "st": "pending"
@@ -336,7 +336,7 @@
      "od": -376,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.792,
+     "q": 0.791,
      "em": 25.9,
      "g": "401910223",
      "st": "pending"
@@ -351,7 +351,7 @@
      "od": -680,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.867,
+     "q": 0.868,
      "em": 28.3,
      "g": "401910220",
      "st": "pending"
@@ -363,12 +363,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
+   "locked": "2026-12-30T22:33:02.965Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.2747,
-   "q": 0.814,
+   "q": 0.811,
    "legs": [
     {
      "id": "3914044",
@@ -380,7 +380,7 @@
      "od": -364,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.814,
+     "q": 0.811,
      "em": 28.8,
      "g": "401910224",
      "st": "pending"
@@ -392,7 +392,36 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
+   "locked": "2026-12-30T22:33:02.965Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2532,
+   "q": 0.803,
+   "legs": [
+    {
+     "id": "3157465",
+     "p": "Duncan Robinson",
+     "t": "DET",
+     "o": "NO",
+     "s": "PTS",
+     "n": 10,
+     "od": -395,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.803,
+     "em": 30.2,
+     "g": "401910220",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s3",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T22:33:02.965Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -417,16 +446,16 @@
    ]
   },
   {
-   "id": "2026-12-30-s3",
+   "id": "2026-12-30-s4",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
+   "locked": "2026-12-30T22:33:02.965Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.266,
-   "q": 0.792,
+   "q": 0.791,
    "legs": [
     {
      "id": "4278585",
@@ -438,7 +467,7 @@
      "od": -376,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.792,
+     "q": 0.791,
      "em": 25.9,
      "g": "401910223",
      "st": "pending"
@@ -446,63 +475,34 @@
    ]
   },
   {
-   "id": "2026-12-30-s4",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.2625,
-   "q": 0.789,
-   "legs": [
-    {
-     "id": "3078576",
-     "p": "Derrick White",
-     "t": "BOS",
-     "o": "CHI",
-     "s": "PTS",
-     "n": 10,
-     "od": -381,
-     "app": "DraftKings",
-     "back": 5,
-     "q": 0.789,
-     "em": 30.9,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2026-12-30-s5",
    "kind": "straight",
-   "app": "Robinhood",
+   "app": "BetMGM",
    "date": "2026-12-30",
-   "locked": "2026-12-30T22:22:46.836Z",
+   "locked": "2026-12-30T22:33:02.965Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.1629,
-   "q": 0.853,
+   "d": 1.25,
+   "q": 0.797,
    "legs": [
     {
-     "id": "5142718",
-     "p": "AJ Dybantsa",
-     "t": "WSH",
-     "o": "TOR",
-     "s": "AST",
-     "n": 2,
-     "od": -614,
-     "app": "Robinhood",
+     "id": "4066372",
+     "p": "Kevin Huerter",
+     "t": "DET",
+     "o": "NO",
+     "s": "PR",
+     "n": 10,
+     "od": -400,
+     "app": "BetMGM",
      "back": 4,
-     "q": 0.853,
-     "em": 35.7,
-     "g": "401910221",
+     "q": 0.797,
+     "em": 28.3,
+     "g": "401910220",
      "st": "pending"
     }
    ]
   }
  ],
- "updated": "2026-12-30T22:22:47.200Z"
+ "updated": "2026-12-30T22:33:03.288Z"
 }
