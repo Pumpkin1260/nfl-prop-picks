@@ -304,12 +304,12 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
+   "locked": "2026-12-30T21:31:38.578Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.8571,
-   "q": 0.571,
+   "d": 1.8466,
+   "q": 0.569,
    "legs": [
     {
      "id": "3914044",
@@ -327,21 +327,6 @@
      "st": "pending"
     },
     {
-     "id": "2595516",
-     "p": "Norman Powell",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PTS",
-     "n": 12,
-     "od": -534,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.855,
-     "em": 28.5,
-     "g": "401910222",
-     "st": "pending"
-    },
-    {
      "id": "4066372",
      "p": "Kevin Huerter",
      "t": "DET",
@@ -355,6 +340,21 @@
      "em": 28.3,
      "g": "401910220",
      "st": "pending"
+    },
+    {
+     "id": "4871145",
+     "p": "Josh Giddey",
+     "t": "CHI",
+     "o": "BOS",
+     "s": "PTS",
+     "n": 6,
+     "od": -554,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.851,
+     "em": 28.7,
+     "g": "401910222",
+     "st": "pending"
     }
    ]
   },
@@ -363,7 +363,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
+   "locked": "2026-12-30T21:31:38.578Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -392,36 +392,7 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.2551,
-   "q": 0.814,
-   "legs": [
-    {
-     "id": "2595516",
-     "p": "Norman Powell",
-     "t": "CHI",
-     "o": "BOS",
-     "s": "PA",
-     "n": 15,
-     "od": -392,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.814,
-     "em": 28.5,
-     "g": "401910222",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-30-s3",
-   "kind": "straight",
-   "app": "DraftKings",
-   "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
+   "locked": "2026-12-30T21:31:38.578Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -446,16 +417,16 @@
    ]
   },
   {
-   "id": "2026-12-30-s4",
+   "id": "2026-12-30-s3",
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
+   "locked": "2026-12-30T21:31:38.578Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
-   "d": 1.1898,
-   "q": 0.85,
+   "d": 1.1805,
+   "q": 0.851,
    "legs": [
     {
      "id": "4871145",
@@ -464,12 +435,41 @@
      "o": "BOS",
      "s": "PTS",
      "n": 6,
-     "od": -527,
+     "od": -554,
      "app": "DraftKings",
      "back": 4,
-     "q": 0.85,
+     "q": 0.851,
      "em": 28.7,
      "g": "401910222",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-30-s4",
+   "kind": "straight",
+   "app": "DraftKings",
+   "date": "2026-12-30",
+   "locked": "2026-12-30T21:31:38.578Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2375,
+   "q": 0.805,
+   "legs": [
+    {
+     "id": "4278585",
+     "p": "Collin Gillespie",
+     "t": "PHX",
+     "o": "PHI",
+     "s": "PA",
+     "n": 10,
+     "od": -421,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.805,
+     "em": 25.9,
+     "g": "401910223",
      "st": "pending"
     }
    ]
@@ -479,12 +479,12 @@
    "kind": "straight",
    "app": "DraftKings",
    "date": "2026-12-30",
-   "locked": "2026-12-30T21:21:23.519Z",
+   "locked": "2026-12-30T21:31:38.578Z",
    "status": "pending",
    "call": "Skip",
    "u": 0,
    "d": 1.2625,
-   "q": 0.789,
+   "q": 0.788,
    "legs": [
     {
      "id": "3078576",
@@ -496,7 +496,7 @@
      "od": -381,
      "app": "DraftKings",
      "back": 5,
-     "q": 0.789,
+     "q": 0.788,
      "em": 30.9,
      "g": "401910222",
      "st": "pending"
@@ -504,5 +504,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T21:21:23.930Z"
+ "updated": "2026-12-30T21:31:38.944Z"
 }
