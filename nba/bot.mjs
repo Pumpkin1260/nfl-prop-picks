@@ -2,7 +2,7 @@
 // (when the PROPLINE_KEY secret exists) saves FanDuel and BetMGM prices. Usage: node nba/bot.mjs <data folder>
 import fs from 'node:fs';
 const here=new URL('.',import.meta.url),out=process.argv[2]||'data',now=()=>new Date();
-const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,trackRow,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
+const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,gameStraights,topStraights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,trackRow,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',here))));
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(`${out}/${f}`))}catch{return d}},write=(f,o)=>fs.writeFileSync(`${out}/${f}`,JSON.stringify(o,null,1));
 const etd=k=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+k*864e5)).map(x=>[x.type,x.value]));return p.year+p.month+p.day};
@@ -21,6 +21,8 @@ async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);
   const leg=x=>({id:x.p.id,p:x.p.n,t:x.p.t,o:(g=>g.h===x.p.t?g.a:g.h)(D.games.find(g=>g.id===x.G)),s:x.s,n:x.n,od:x.od,app:x.app,back:x.back,q:+x.q.toFixed(3),em:+E.mins(D,x.p).exp.toFixed(1),g:x.G,st:'pending'}),locked=now().toISOString(),L=[];
   const b=E.parlay(D);if(b)L.push({id:date+'-parlay',kind:'parlay',app:b.app,date,locked,status:'pending',call:b.ev>=1?'Bet':'Skip',u:b.ev>=1?.5:0,d:+b.d.toFixed(4),q:+b.q.toFixed(3),legs:b.legs.map(leg)});
   E.straights(D).forEach((x,i)=>L.push({id:date+'-s'+(i+1),kind:'straight',app:x.app,date,locked,status:'pending',call:x.ev>=1?'Bet':'Skip',u:x.ev>=1?.5:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[leg(x)]}));
+  const single=(x,id,kind)=>L.push({id:date+id,kind,app:x.app,date,locked,tip:games.find(g=>g.id===x.G).d,status:'pending',call:x.ev>=1?'Bet':'Skip',u:x.ev>=1?.5:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[leg(x)]});
+  E.gameStraights(D).filter(k=>k.x).forEach((k,i)=>single(k.x,'-g'+(i+1),'ladder'));E.topStraights(D).forEach((x,i)=>single(x,'-t'+(i+1),'top5'));
   // the first price given for each pick, kept even if the pick is swapped out later, so the tracker is fair
   let nw=0;for(const p of L)for(const l of p.legs){const r={d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:p.kind==='parlay'?p.app:l.app||p.app,g:l.g,tip:games.find(g=>g.id===l.g).d,od:l.od,at:locked};if(r.app!=='DraftKings'&&D.books?.[r.app])r.at=D.books[r.app].at;if(!tk.rows.some(x=>x.d===r.d&&x.id===r.id&&x.s===r.s&&x.n===r.n&&x.app===r.app)){tk.rows.push(r);nw++}}console.log('tracking',nw,'new prices');
   if(left>5)return console.log('too early to save plays');
