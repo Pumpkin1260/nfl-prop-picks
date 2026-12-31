@@ -541,7 +541,7 @@
    "kind": "parlay",
    "app": "DraftKings",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -598,9 +598,67 @@
   {
    "id": "2026-12-31-s1",
    "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-31",
+   "locked": "2026-12-31T17:25:46.978Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.2817,
+   "q": 0.805,
+   "legs": [
+    {
+     "id": "4396971",
+     "p": "Naz Reid",
+     "t": "CHA",
+     "o": "SA",
+     "s": "REB",
+     "n": 6,
+     "od": -355,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.805,
+     "em": 34.8,
+     "g": "401910226",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-s2",
+   "kind": "straight",
+   "app": "Robinhood",
+   "date": "2026-12-31",
+   "locked": "2026-12-31T17:25:46.978Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.1764,
+   "q": 0.871,
+   "legs": [
+    {
+     "id": "4592479",
+     "p": "Julian Champagnie",
+     "t": "SA",
+     "o": "CHA",
+     "s": "PTS",
+     "n": 5,
+     "od": -567,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.871,
+     "em": 29.4,
+     "g": "401910226",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-s3",
+   "kind": "straight",
    "app": "FanDuel",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -625,40 +683,11 @@
    ]
   },
   {
-   "id": "2026-12-31-s2",
-   "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1764,
-   "q": 0.858,
-   "legs": [
-    {
-     "id": "4433249",
-     "p": "Moussa Diabate",
-     "t": "CHA",
-     "o": "SA",
-     "s": "REB",
-     "n": 6,
-     "od": -567,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.858,
-     "em": 29.1,
-     "g": "401910226",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2026-12-31-s3",
+   "id": "2026-12-31-s4",
    "kind": "straight",
    "app": "FanDuel",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -683,11 +712,11 @@
    ]
   },
   {
-   "id": "2026-12-31-s4",
+   "id": "2026-12-31-s5",
    "kind": "straight",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
@@ -712,46 +741,17 @@
    ]
   },
   {
-   "id": "2026-12-31-s5",
-   "kind": "straight",
-   "app": "Robinhood",
-   "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.1629,
-   "q": 0.866,
-   "legs": [
-    {
-     "id": "4395630",
-     "p": "Devin Vassell",
-     "t": "SA",
-     "o": "CHA",
-     "s": "REB",
-     "n": 2,
-     "od": -614,
-     "app": "Robinhood",
-     "back": 4,
-     "q": 0.866,
-     "em": 31.4,
-     "g": "401910226",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2026-12-31-g1",
    "kind": "ladder",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T18:00Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.8547,
-   "q": 0.592,
+   "q": 0.585,
    "legs": [
     {
      "id": "4396971",
@@ -763,7 +763,7 @@
      "od": -117,
      "app": "Robinhood",
      "back": 4,
-     "q": 0.592,
+     "q": 0.585,
      "em": 34.8,
      "g": "401910226",
      "st": "pending"
@@ -775,7 +775,7 @@
    "kind": "ladder",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T20:00Z",
    "status": "pending",
    "call": "Bet",
@@ -805,7 +805,7 @@
    "kind": "ladder",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T20:00Z",
    "status": "pending",
    "call": "Skip",
@@ -835,7 +835,7 @@
    "kind": "ladder",
    "app": "BetMGM",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T20:00Z",
    "status": "pending",
    "call": "Skip",
@@ -865,7 +865,7 @@
    "kind": "ladder",
    "app": "DraftKings",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T23:00Z",
    "status": "pending",
    "call": "Skip",
@@ -895,7 +895,7 @@
    "kind": "ladder",
    "app": "FanDuel",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2027-01-01T01:00Z",
    "status": "pending",
    "call": "Bet",
@@ -925,7 +925,7 @@
    "kind": "ladder",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2027-01-01T01:00Z",
    "status": "pending",
    "call": "Skip",
@@ -955,7 +955,7 @@
    "kind": "ladder",
    "app": "BetMGM",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2027-01-01T02:00Z",
    "status": "pending",
    "call": "Skip",
@@ -985,7 +985,7 @@
    "kind": "top5",
    "app": "DraftKings",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T20:00Z",
    "status": "pending",
    "call": "Bet",
@@ -1013,9 +1013,39 @@
   {
    "id": "2026-12-31-t2",
    "kind": "top5",
+   "app": "Robinhood",
+   "date": "2026-12-31",
+   "locked": "2026-12-31T17:25:46.978Z",
+   "tip": "2027-01-01T01:00Z",
+   "status": "pending",
+   "call": "Bet",
+   "u": 0.5,
+   "d": 1.5618,
+   "q": 0.673,
+   "legs": [
+    {
+     "id": "4397014",
+     "p": "Quentin Grimes",
+     "t": "LAL",
+     "o": "NO",
+     "s": "PTS",
+     "n": 10,
+     "od": -178,
+     "app": "Robinhood",
+     "back": 4,
+     "q": 0.673,
+     "em": 29.8,
+     "g": "401910232",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2026-12-31-t3",
+   "kind": "top5",
    "app": "FanDuel",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2027-01-01T01:00Z",
    "status": "pending",
    "call": "Bet",
@@ -1041,17 +1071,17 @@
    ]
   },
   {
-   "id": "2026-12-31-t3",
+   "id": "2026-12-31-t4",
    "kind": "top5",
    "app": "BetMGM",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T18:00Z",
    "status": "pending",
    "call": "Bet",
    "u": 0.5,
    "d": 1.5714,
-   "q": 0.647,
+   "q": 0.646,
    "legs": [
     {
      "id": "4433287",
@@ -1063,7 +1093,7 @@
      "od": -175,
      "app": "BetMGM",
      "back": 4,
-     "q": 0.647,
+     "q": 0.646,
      "em": 32.2,
      "g": "401910226",
      "st": "pending"
@@ -1071,11 +1101,11 @@
    ]
   },
   {
-   "id": "2026-12-31-t4",
+   "id": "2026-12-31-t5",
    "kind": "top5",
    "app": "Robinhood",
    "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
+   "locked": "2026-12-31T17:25:46.978Z",
    "tip": "2026-12-31T23:00Z",
    "status": "pending",
    "call": "Bet",
@@ -1099,37 +1129,7 @@
      "st": "pending"
     }
    ]
-  },
-  {
-   "id": "2026-12-31-t5",
-   "kind": "top5",
-   "app": "FanDuel",
-   "date": "2026-12-31",
-   "locked": "2026-12-31T17:15:38.140Z",
-   "tip": "2026-12-31T23:00Z",
-   "status": "pending",
-   "call": "Bet",
-   "u": 0.5,
-   "d": 1.5747,
-   "q": 0.637,
-   "legs": [
-    {
-     "id": "5107173",
-     "p": "Danny Wolf",
-     "t": "BKN",
-     "o": "SAC",
-     "s": "AST",
-     "n": 2,
-     "od": -174,
-     "app": "FanDuel",
-     "back": 4,
-     "q": 0.637,
-     "em": 24.7,
-     "g": "401910231",
-     "st": "pending"
-    }
-   ]
   }
  ],
- "updated": "2026-12-31T17:15:38.813Z"
+ "updated": "2026-12-31T17:25:47.652Z"
 }
