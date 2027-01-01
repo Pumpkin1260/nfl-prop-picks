@@ -39,6 +39,7 @@ jobs:
           end=$(( $(date +%s) + 20000 ))
           while true; do
             git pull -q --ff-only || true
+            node nba/q1.mjs data || true
             ok=0; node nba/bot.mjs data || ok=1
             git -C data add -A
             git -C data diff --cached --quiet || { git -C data commit -qm "Update NBA plays"; git -C data pull -q --rebase; git -C data push -q; }

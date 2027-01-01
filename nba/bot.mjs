@@ -2,9 +2,10 @@
 // (when the PROPLINE_KEY secret exists) saves FanDuel and BetMGM prices. Usage: node nba/bot.mjs <data folder>
 import fs from 'node:fs';
 const here=new URL('.',import.meta.url),out=process.argv[2]||'data',now=()=>new Date();
-const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,gameStraights,topStraights,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,trackRow,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
+const E=new Function(fs.readFileSync(new URL('engine.js',here),'utf8')+';return{loadSlate,loadLines,parlay,straights,gameStraights,topStraights,q1list,q1bet,setQ1,Q1S,mins,board,dec,avg,prices,am,hasPrices,lineMean,imp,grade,boxes,trackRow,J,SITE,TEAMS,STATS,et,setHist:h=>{HIST=h}}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',here))));
 const read=(f,d)=>{try{return JSON.parse(fs.readFileSync(`${out}/${f}`))}catch{return d}},write=(f,o)=>fs.writeFileSync(`${out}/${f}`,JSON.stringify(o,null,1));
+try{E.setQ1(JSON.parse(fs.readFileSync(out+'/q1s.json')))}catch{console.log('no first quarter stats yet')}
 const etd=k=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+k*864e5)).map(x=>[x.type,x.value]));return p.year+p.month+p.day};
 const iso=d=>`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6)}`;
 const store=read('plays.json',{plays:[]}),before=JSON.stringify(store.plays);
@@ -26,7 +27,13 @@ async function savePlays(){const ds=etd(0),date=iso(ds),games=await E.board(ds);
   // the first price given for each pick, kept even if the pick is swapped out later, so the tracker is fair
   let nw=0;for(const p of L)for(const l of p.legs){const r={d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:p.kind==='parlay'?p.app:l.app||p.app,g:l.g,tip:games.find(g=>g.id===l.g).d,od:l.od,at:locked};if(r.app!=='DraftKings'&&D.books?.[r.app])r.at=D.books[r.app].at;if(!tk.rows.some(x=>x.d===r.d&&x.id===r.id&&x.s===r.s&&x.n===r.n&&x.app===r.app)){tk.rows.push(r);nw++}}console.log('tracking',nw,'new prices');
   if(left>5)return console.log('too early to save plays');
-  if(L.length)store.plays=[...store.plays.filter(p=>p.date!==date),...L];console.log('saved',L.length,'plays for',date)}
+  if(L.length)store.plays=[...store.plays.filter(p=>p.date!==date||p.kind==='q1'),...L];console.log('saved',L.length,'plays for',date)}
+
+// first-quarter picks lock game by game: the 15 most likely plus every Bet
+async function saveQ1(){const ds=etd(0),date=iso(ds),open=(await E.board(ds)).filter(g=>g.st==='pre'&&new Date(g.d)>now()&&new Date(g.d)-now()<10*36e5);if(!open.length)return console.log('no games left for first-quarter picks');const D=await E.loadSlate(ds);await E.loadLines(D);if(!D.lines||D.bad)return console.log('first quarter: lines or team data missing');const L=E.q1list(D),at=now().toISOString(),ids=new Set(open.map(g=>g.id));
+  const P=L.filter((x,i)=>ids.has(x.G)&&(i<15||E.q1bet(x))).map(x=>{const g=D.games.find(g=>g.id===x.G),bet=E.q1bet(x);return{id:`${date}-q-${x.p.id}-${x.s}`,kind:'q1',app:x.app,date,locked:at,tip:g.d,status:'pending',call:bet?'Bet':'Skip',u:bet?.25:0,d:+E.dec(x.od).toFixed(4),q:+x.q.toFixed(3),legs:[{id:x.p.id,p:x.p.n,t:x.p.t,o:x.o,s:x.s,n:x.n,od:x.od,app:x.app,back:x.back,q:+x.q.toFixed(3),em:+x.pm.toFixed(1),g:x.G,st:'pending'}]}});
+  for(const p of P){const l=p.legs[0];if(p.call==='Bet'&&!tk.rows.some(x=>x.d===date&&x.id===l.id&&x.s===l.s&&x.n===l.n&&x.app===l.app))tk.rows.push({d:date,id:l.id,p:l.p,s:l.s,n:l.n,app:l.app,g:l.g,tip:p.tip,od:l.od,at})}
+  store.plays=[...store.plays.filter(p=>!(p.kind==='q1'&&p.date===date&&ids.has(p.legs[0].g))),...P];console.log('first quarter: saved',P.length,'picks,',P.filter(p=>p.call==='Bet').length,'bets')}
 
 // last price seen before each game starts, to compare with the price we took
 async function closing(){const date=iso(etd(0)),rows=tk.rows.filter(r=>r.d===date&&new Date(r.tip)>now());if(!rows.length)return;const games=(await E.board(etd(0))).filter(g=>g.st==='pre'&&new Date(g.d)>now()&&rows.some(r=>r.g===g.id));if(!games.length)return;const D={games,books:bk.days[date]||null};await E.loadLines(D);let n=0;for(const r of rows){const g=games.find(g=>g.id===r.g);if(!g)continue;r.tip=g.d;const v=E.prices(D,{id:r.id,n:r.p},r.s,r.n)[r.app];if(v){r.cl=E.am(v);r.ct=r.app==='DraftKings'?now().toISOString():D.books[r.app].at;n++}}console.log('updated',n,'of',rows.length,'current prices')}
@@ -71,7 +78,7 @@ async function nflOdds(){const key=(process.env.PROPLINE_KEY||'').trim();if(!key
   const mk=[];for(const s of['PASSYDS','RSHYDS','RECYDS','REC','PASSTDS']){try{let cur='';for(let k=0;k<6;k++){const r=await fetch(`https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXNFL${s}&status=open&limit=1000${cur?'&cursor='+encodeURIComponent(cur):''}`);if(!r.ok)break;const j=await r.json();mk.push(...(j.markets||[]));cur=j.cursor;if(!cur)break}}catch{}await new Promise(r=>setTimeout(r,700))}
   const c=addKalshi(games,mk);if(games.length)fs.writeFileSync(`${out}/nfl-odds.json`,JSON.stringify({at:now().toISOString(),games}));const n={};for(const g of games)for(const s in g.p)for(const p in g.p[s])for(const k in g.p[s][p])for(const a in g.p[s][p][k])n[a]=(n[a]||0)+1;console.log('NFL',games.length,'games',JSON.stringify(n),'Kalshi',c)}
 
-if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,robinhood,sportsbooks,saveBooks,savePlays,closing,nflOdds])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
+if(process.argv[1]&&import.meta.url.endsWith('/bot.mjs')&&!process.env.BOT_TEST){for(const f of[gradeAll,robinhood,sportsbooks,saveBooks,savePlays,saveQ1,closing,nflOdds])try{await f()}catch(e){console.log(f.name,'failed:',e?.message||e);process.exitCode=1}
   if(JSON.stringify(store.plays)!==before){store.updated=now().toISOString();write('plays.json',store)}
   if(JSON.stringify(tk.rows)!==tkBefore){tk.updated=now().toISOString();fs.writeFileSync(`${out}/track.json`,JSON.stringify(tk).replace(/\},\{/g,'},\n{'))}
   // tell the watch loop to stop once nothing is left to save or grade
