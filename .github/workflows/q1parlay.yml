@@ -5,6 +5,7 @@ on:
       team: {default: 'SA'}
       low: {default: '2.35'}
       high: {default: '2.7'}
+      show: {default: ''}
 permissions:
   contents: read
 jobs:
@@ -16,3 +17,5 @@ jobs:
       - uses: actions/checkout@v4
         with: {ref: nba-data, path: data}
       - run: node nba/q1parlay.mjs data "${{ inputs.team }}" "${{ inputs.low }}" "${{ inputs.high }}"
+        env:
+          SHOW: ${{ inputs.show }}

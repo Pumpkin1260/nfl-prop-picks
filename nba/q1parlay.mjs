@@ -1,8 +1,9 @@
 // First-quarter parlay for one game: node nba/q1parlay.mjs data TEAM low high (decimal prices)
 import fs from 'node:fs';
-const[,,out,T,LO,HI]=process.argv,E=new Function(fs.readFileSync(new URL('engine.js',import.meta.url),'utf8')+';return{loadSlate,loadLines,setHist:h=>{HIST=h},setQ1,Q1S,q1rates,q1mean,q1chance,QM,lgt,sgm,imp,dec,am,mins,daysOff,avg,inj:D=>D.inj,Q:()=>Q1D}')();
+const[,,out,T,LO,HI]=process.argv,E=new Function(fs.readFileSync(new URL('engine.js',import.meta.url),'utf8')+';return{parseQ,loadSlate,loadLines,setHist:h=>{HIST=h},setQ1,Q1S,q1rates,q1mean,q1chance,QM,lgt,sgm,imp,dec,am,mins,daysOff,avg,inj:D=>D.inj,Q:()=>Q1D}')();
 E.setHist(JSON.parse(fs.readFileSync(new URL('history.json',import.meta.url))));E.setQ1(JSON.parse(fs.readFileSync(out+'/q1s.json')));
 const day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date()),D=await E.loadSlate(day.replace(/-/g,''));await E.loadLines(D);
+if(process.env.SHOW){const g=D.games.find(g=>g.a===process.env.SHOW||g.h===process.env.SHOW),s=await(await fetch('https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event='+g.id)).json(),Q=E.parseQ(s,1);console.log('SHOW',s.header.competitions[0].status.type.detail);for(const p of D.players.filter(p=>Q[p.id]&&(p.t===g.a||p.t===g.h)))console.log('Q1RESULT',p.n,Q[p.id].pts,'pts',Q[p.id].reb,'reb',Q[p.id].ast,'ast',Math.round(Q[p.id].sec/60),'min')}
 const G=D.games.find(g=>g.a===T||g.h===T),C=[];console.log('GAME',G.a,'@',G.h,G.d,'spread',JSON.stringify(G.sp??G.odds??''));
 for(const p of D.players.filter(p=>p.t===G.a||p.t===G.h)){const x=E.Q().p[p.id],i=(D.inj[p.n]||{}).s,L=D.lines[p.id]||{};const has=['Q1P','Q1R','Q1A'].some(s=>L[s]?.m);if(!has)continue;if(!x){console.log('no 1st quarter history',p.n);continue}
   const st=x.l.slice(0,5).filter(g=>g[2]).length,home=G.h===p.t,o=home?G.a:G.h,net=E.mins(D,p).net,M=E.q1mean(x,E.q1rates(p),E.Q().def[o],home,Math.max(-10,Math.min(10,net/4)));
