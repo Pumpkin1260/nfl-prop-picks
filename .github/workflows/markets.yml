@@ -1,0 +1,14 @@
+name: Odds feed check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - run: node nba/markets.mjs
+        env:
+          PROPLINE_KEY: ${{ secrets.PROPLINE_KEY }}
