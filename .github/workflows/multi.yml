@@ -1,0 +1,21 @@
+name: Best parlay across games
+on:
+  workflow_dispatch:
+    inputs:
+      team: {default: 'ORL,LAC'}
+      low: {default: '2.35'}
+      high: {default: '2.7'}
+      show: {default: ''}
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: nba-data, path: data}
+      - run: node nba/multi.mjs data "${{ inputs.team }}" "${{ inputs.low }}" "${{ inputs.high }}"
+        env:
+          SHOW: ${{ inputs.show }}
