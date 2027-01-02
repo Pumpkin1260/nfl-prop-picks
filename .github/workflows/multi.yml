@@ -19,3 +19,4 @@ jobs:
       - run: node nba/multi.mjs data "${{ inputs.team }}" "${{ inputs.low }}" "${{ inputs.high }}"
         env:
           SHOW: ${{ inputs.show }}
+          BACK: '2'
