@@ -1805,7 +1805,7 @@
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.0833,
+   "d": 1.0833333333333333,
    "q": 0.888,
    "legs": [
     {
@@ -1826,156 +1826,6 @@
    ]
   },
   {
-   "id": "2027-01-01-q-3917376-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:00Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.0847,
-   "q": 0.88,
-   "legs": [
-    {
-     "id": "3917376",
-     "p": "Jaylen Brown",
-     "t": "PHI",
-     "o": "MIL",
-     "s": "Q1P",
-     "n": 2,
-     "od": -1180,
-     "app": "DraftKings",
-     "back": 3,
-     "q": 0.88,
-     "em": 8.5,
-     "g": "401910238",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-q-3202-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:30Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1087,
-   "q": 0.864,
-   "legs": [
-    {
-     "id": "3202",
-     "p": "Kevin Durant",
-     "t": "HOU",
-     "o": "DAL",
-     "s": "Q1P",
-     "n": 4,
-     "od": -920,
-     "app": "DraftKings",
-     "back": 4,
-     "q": 0.864,
-     "em": 10.8,
-     "g": "401910239",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-q-1966-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:00Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1739,
-   "q": 0.834,
-   "legs": [
-    {
-     "id": "1966",
-     "p": "LeBron James",
-     "t": "PHI",
-     "o": "MIL",
-     "s": "Q1P",
-     "n": 2,
-     "od": -575,
-     "app": "DraftKings",
-     "back": 3,
-     "q": 0.834,
-     "em": 8.1,
-     "g": "401910238",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-q-5082206-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:00Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.0962,
-   "q": 0.829,
-   "legs": [
-    {
-     "id": "5082206",
-     "p": "Brayden Burries",
-     "t": "MIL",
-     "o": "PHI",
-     "s": "Q1P",
-     "n": 2,
-     "od": -1040,
-     "app": "DraftKings",
-     "back": 2,
-     "q": 0.829,
-     "em": 8,
-     "g": "401910238",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-q-3059318-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:00Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.0893,
-   "q": 0.828,
-   "legs": [
-    {
-     "id": "3059318",
-     "p": "Joel Embiid",
-     "t": "PHI",
-     "o": "MIL",
-     "s": "Q1P",
-     "n": 4,
-     "od": -1120,
-     "app": "DraftKings",
-     "back": 3,
-     "q": 0.828,
-     "em": 9.1,
-     "g": "401910238",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2027-01-01-q-5093267-Q1P",
    "kind": "q1",
    "app": "DraftKings",
@@ -1985,7 +1835,7 @@
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.101,
+   "d": 1.101010101010101,
    "q": 0.826,
    "legs": [
     {
@@ -2006,36 +1856,6 @@
    ]
   },
   {
-   "id": "2027-01-01-q-4684740-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:30Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1672,
-   "q": 0.825,
-   "legs": [
-    {
-     "id": "4684740",
-     "p": "Amen Thompson",
-     "t": "HOU",
-     "o": "DAL",
-     "s": "Q1P",
-     "n": 2,
-     "od": -598,
-     "app": "DraftKings",
-     "back": 3,
-     "q": 0.825,
-     "em": 8,
-     "g": "401910239",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2027-01-01-q-4395702-Q1P",
    "kind": "q1",
    "app": "DraftKings",
@@ -2045,7 +1865,7 @@
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.2119,
+   "d": 1.211864406779661,
    "q": 0.817,
    "legs": [
     {
@@ -2066,66 +1886,6 @@
    ]
   },
   {
-   "id": "2027-01-01-q-4397424-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T02:30Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1176,
-   "q": 0.794,
-   "legs": [
-    {
-     "id": "4397424",
-     "p": "Neemias Queta",
-     "t": "BOS",
-     "o": "UTAH",
-     "s": "Q1P",
-     "n": 2,
-     "od": -850,
-     "app": "DraftKings",
-     "back": 2,
-     "q": 0.794,
-     "em": 7.2,
-     "g": "401910240",
-     "st": "pending"
-    }
-   ]
-  },
-  {
-   "id": "2027-01-01-q-5105623-Q1P",
-   "kind": "q1",
-   "app": "DraftKings",
-   "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
-   "tip": "2027-01-02T01:00Z",
-   "status": "pending",
-   "call": "Skip",
-   "u": 0,
-   "d": 1.1235,
-   "q": 0.791,
-   "legs": [
-    {
-     "id": "5105623",
-     "p": "Kel'el Ware",
-     "t": "MIL",
-     "o": "PHI",
-     "s": "Q1P",
-     "n": 2,
-     "od": -810,
-     "app": "DraftKings",
-     "back": 2,
-     "q": 0.791,
-     "em": 8,
-     "g": "401910238",
-     "st": "pending"
-    }
-   ]
-  },
-  {
    "id": "2027-01-01-q-4395724-Q1P",
    "kind": "q1",
    "app": "DraftKings",
@@ -2135,7 +1895,7 @@
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.1639,
+   "d": 1.1639344262295082,
    "q": 0.788,
    "legs": [
     {
@@ -2165,7 +1925,7 @@
    "status": "pending",
    "call": "Skip",
    "u": 0,
-   "d": 1.2169,
+   "d": 1.2169197396963123,
    "q": 0.779,
    "legs": [
     {
@@ -2186,11 +1946,251 @@
    ]
   },
   {
+   "id": "2027-01-01-q-3917376-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:00Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.0847,
+   "q": 0.88,
+   "legs": [
+    {
+     "id": "3917376",
+     "p": "Jaylen Brown",
+     "t": "PHI",
+     "o": "MIL",
+     "s": "Q1P",
+     "n": 2,
+     "od": -1180,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.88,
+     "em": 8.5,
+     "g": "401910238",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-3202-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1111,
+   "q": 0.862,
+   "legs": [
+    {
+     "id": "3202",
+     "p": "Kevin Durant",
+     "t": "HOU",
+     "o": "DAL",
+     "s": "Q1P",
+     "n": 4,
+     "od": -900,
+     "app": "DraftKings",
+     "back": 4,
+     "q": 0.862,
+     "em": 10.8,
+     "g": "401910239",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-1966-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:00Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1739,
+   "q": 0.834,
+   "legs": [
+    {
+     "id": "1966",
+     "p": "LeBron James",
+     "t": "PHI",
+     "o": "MIL",
+     "s": "Q1P",
+     "n": 2,
+     "od": -575,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.834,
+     "em": 8.1,
+     "g": "401910238",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-4684740-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1563,
+   "q": 0.831,
+   "legs": [
+    {
+     "id": "4684740",
+     "p": "Amen Thompson",
+     "t": "HOU",
+     "o": "DAL",
+     "s": "Q1P",
+     "n": 2,
+     "od": -640,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.831,
+     "em": 8,
+     "g": "401910239",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-5082206-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:00Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.0962,
+   "q": 0.829,
+   "legs": [
+    {
+     "id": "5082206",
+     "p": "Brayden Burries",
+     "t": "MIL",
+     "o": "PHI",
+     "s": "Q1P",
+     "n": 2,
+     "od": -1040,
+     "app": "DraftKings",
+     "back": 2,
+     "q": 0.829,
+     "em": 8,
+     "g": "401910238",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-3059318-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:00Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.0893,
+   "q": 0.828,
+   "legs": [
+    {
+     "id": "3059318",
+     "p": "Joel Embiid",
+     "t": "PHI",
+     "o": "MIL",
+     "s": "Q1P",
+     "n": 4,
+     "od": -1120,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.828,
+     "em": 9.1,
+     "g": "401910238",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-4397424-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T02:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1176,
+   "q": 0.794,
+   "legs": [
+    {
+     "id": "4397424",
+     "p": "Neemias Queta",
+     "t": "BOS",
+     "o": "UTAH",
+     "s": "Q1P",
+     "n": 2,
+     "od": -850,
+     "app": "DraftKings",
+     "back": 2,
+     "q": 0.794,
+     "em": 7.2,
+     "g": "401910240",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-5105623-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:00Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1235,
+   "q": 0.791,
+   "legs": [
+    {
+     "id": "5105623",
+     "p": "Kel'el Ware",
+     "t": "MIL",
+     "o": "PHI",
+     "s": "Q1P",
+     "n": 2,
+     "od": -810,
+     "app": "DraftKings",
+     "back": 2,
+     "q": 0.791,
+     "em": 8,
+     "g": "401910238",
+     "st": "pending"
+    }
+   ]
+  },
+  {
    "id": "2027-01-01-q-3059318-Q1R",
    "kind": "q1",
    "app": "DraftKings",
    "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
+   "locked": "2027-01-02T00:36:14.105Z",
    "tip": "2027-01-02T01:00Z",
    "status": "pending",
    "call": "Skip",
@@ -2220,7 +2220,7 @@
    "kind": "q1",
    "app": "DraftKings",
    "date": "2027-01-01",
-   "locked": "2027-01-02T00:26:09.351Z",
+   "locked": "2027-01-02T00:36:14.105Z",
    "tip": "2027-01-02T01:00Z",
    "status": "pending",
    "call": "Skip",
@@ -2244,7 +2244,157 @@
      "st": "pending"
     }
    ]
+  },
+  {
+   "id": "2027-01-01-q-4432639-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2242,
+   "q": 0.771,
+   "legs": [
+    {
+     "id": "4432639",
+     "p": "Jabari Smith Jr.",
+     "t": "HOU",
+     "o": "DAL",
+     "s": "Q1P",
+     "n": 2,
+     "od": -446,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.771,
+     "em": 7.6,
+     "g": "401910239",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-4433627-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T02:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2415,
+   "q": 0.753,
+   "legs": [
+    {
+     "id": "4433627",
+     "p": "Keyonte George",
+     "t": "UTAH",
+     "o": "BOS",
+     "s": "Q1P",
+     "n": 3,
+     "od": -414,
+     "app": "DraftKings",
+     "back": 3,
+     "q": 0.753,
+     "em": 9.8,
+     "g": "401910240",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-4873153-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1984,
+   "q": 0.752,
+   "legs": [
+    {
+     "id": "4873153",
+     "p": "Morez Johnson Jr.",
+     "t": "DAL",
+     "o": "HOU",
+     "s": "Q1P",
+     "n": 2,
+     "od": -504,
+     "app": "DraftKings",
+     "back": 1,
+     "q": 0.752,
+     "em": 8.3,
+     "g": "401910239",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-3078576-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T02:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.1639,
+   "q": 0.75,
+   "legs": [
+    {
+     "id": "3078576",
+     "p": "Derrick White",
+     "t": "BOS",
+     "o": "UTAH",
+     "s": "Q1P",
+     "n": 2,
+     "od": -610,
+     "app": "DraftKings",
+     "back": 1,
+     "q": 0.75,
+     "em": 7.1,
+     "g": "401910240",
+     "st": "pending"
+    }
+   ]
+  },
+  {
+   "id": "2027-01-01-q-4871144-Q1P",
+   "kind": "q1",
+   "app": "DraftKings",
+   "date": "2027-01-01",
+   "locked": "2027-01-02T00:36:14.105Z",
+   "tip": "2027-01-02T01:30Z",
+   "status": "pending",
+   "call": "Skip",
+   "u": 0,
+   "d": 1.2375,
+   "q": 0.742,
+   "legs": [
+    {
+     "id": "4871144",
+     "p": "Alperen Sengun",
+     "t": "HOU",
+     "o": "DAL",
+     "s": "Q1P",
+     "n": 3,
+     "od": -421,
+     "app": "DraftKings",
+     "back": 2,
+     "q": 0.742,
+     "em": 8.4,
+     "g": "401910239",
+     "st": "pending"
+    }
+   ]
   }
  ],
- "updated": "2027-01-02T00:26:09.508Z"
+ "updated": "2027-01-02T00:36:14.196Z"
 }
